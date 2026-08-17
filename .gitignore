@@ -1,0 +1,21 @@
+# DevEco Studio / HarmonyOS
+/.hvigor/
+/.idea/
+**/build/
+**/.cxx/
+/.clangd/
+/.clang-format
+/.clang-tidy
+/oh_modules/
+**/oh_modules/
+/.test/
+/local.properties
+**/.test/
+/.appanalyzer/
+**/oh-package-lock.json5
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/

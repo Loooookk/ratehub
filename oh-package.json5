@@ -1,0 +1,11 @@
+{
+  "modelVersion": "6.0.0",
+  "name": "ratehub",
+  "version": "1.0.0",
+  "description": "汇率通 · 多国汇率同步换算（HarmonyOS NEXT）",
+  "main": "",
+  "author": "yyxie",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

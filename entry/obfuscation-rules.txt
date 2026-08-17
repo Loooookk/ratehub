@@ -1,0 +1,5 @@
+# 代码混淆规则（当前未启用混淆，上架前可开启并在本文件补充 keep 规则）
+-enable-property-obfuscation: false
+-enable-toplevel-obfuscation: false
+-enable-filename-obfuscation: false
+-enable-export-obfuscation: false

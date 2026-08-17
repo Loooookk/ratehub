@@ -1,0 +1,100 @@
+{
+  "color": [
+    {
+      "name": "bg_gradient_top",
+      "value": "#0B101D"
+    },
+    {
+      "name": "bg_gradient_bottom",
+      "value": "#121A2C"
+    },
+    {
+      "name": "bg_accent1",
+      "value": "#2B4BD8"
+    },
+    {
+      "name": "bg_accent2",
+      "value": "#5B3FD4"
+    },
+    {
+      "name": "bg_accent3",
+      "value": "#1E7FA8"
+    },
+    {
+      "name": "text_primary",
+      "value": "#E9EDF5"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#A8B1C4"
+    },
+    {
+      "name": "text_tertiary",
+      "value": "#6E788C"
+    },
+    {
+      "name": "text_on_accent",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "glass_fill",
+      "value": "#26FFFFFF"
+    },
+    {
+      "name": "glass_fill_strong",
+      "value": "#40FFFFFF"
+    },
+    {
+      "name": "glass_fill_weak",
+      "value": "#14FFFFFF"
+    },
+    {
+      "name": "glass_border",
+      "value": "#33FFFFFF"
+    },
+    {
+      "name": "glass_highlight",
+      "value": "#1FFFFFFF"
+    },
+    {
+      "name": "divider",
+      "value": "#1FFFFFFF"
+    },
+    {
+      "name": "accent",
+      "value": "#6C8CFF"
+    },
+    {
+      "name": "accent_soft",
+      "value": "#336C8CFF"
+    },
+    {
+      "name": "accent_glow",
+      "value": "#4D6C8CFF"
+    },
+    {
+      "name": "danger",
+      "value": "#FF6369"
+    },
+    {
+      "name": "success",
+      "value": "#46C58A"
+    },
+    {
+      "name": "shadow",
+      "value": "#66000000"
+    },
+    {
+      "name": "tab_unselected",
+      "value": "#6E788C"
+    },
+    {
+      "name": "key_bg",
+      "value": "#1C2538"
+    },
+    {
+      "name": "huawei_red",
+      "value": "#CF0A2C"
+    }
+  ]
+}

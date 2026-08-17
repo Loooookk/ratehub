@@ -1,0 +1,28 @@
+{
+  "agcgw": {
+    "backurl": "connect-drcn.hispace.hicloud.com",
+    "url": "connect-drcn.dbankcloud.cn",
+    "websocketbackurl": "connect-ws-drcn.hispace.dbankcloud.com",
+    "websocketurl": "connect-ws-drcn.hispace.dbankcloud.cn"
+  },
+  "client": {
+    "cp_id": "PLACEHOLDER_CP_ID",
+    "product_id": "PLACEHOLDER_PRODUCT_ID",
+    "client_id": "PLACEHOLDER_CLIENT_ID",
+    "client_secret": "PLACEHOLDER_CLIENT_SECRET",
+    "project_id": "PLACEHOLDER_PROJECT_ID",
+    "app_id": "PLACEHOLDER_APP_ID",
+    "api_key": "PLACEHOLDER_API_KEY",
+    "package_name": "com.yyxie.ratehub"
+  },
+  "app_info": {
+    "app_id": "PLACEHOLDER_APP_ID",
+    "package_name": "com.yyxie.ratehub"
+  },
+  "code": {
+    "code1": "PLACEHOLDER",
+    "code2": "PLACEHOLDER",
+    "code3": "PLACEHOLDER",
+    "code4": "PLACEHOLDER"
+  }
+}

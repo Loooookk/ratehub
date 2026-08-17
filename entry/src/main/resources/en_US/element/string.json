@@ -1,0 +1,468 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "RateHub"
+    },
+    {
+      "name": "tab_convert",
+      "value": "Convert"
+    },
+    {
+      "name": "tab_currencies",
+      "value": "Currencies"
+    },
+    {
+      "name": "tab_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "tab_mine",
+      "value": "Me"
+    },
+    {
+      "name": "amount_hint",
+      "value": "Enter amount"
+    },
+    {
+      "name": "base_currency",
+      "value": "Base currency"
+    },
+    {
+      "name": "updated_at",
+      "value": "Updated at"
+    },
+    {
+      "name": "updating",
+      "value": "Updating rates…"
+    },
+    {
+      "name": "update_failed",
+      "value": "Update failed, showing cached rates"
+    },
+    {
+      "name": "offline_cache",
+      "value": "Offline cache"
+    },
+    {
+      "name": "no_data",
+      "value": "No data"
+    },
+    {
+      "name": "add_currencies",
+      "value": "Add currencies"
+    },
+    {
+      "name": "selected_count",
+      "value": "%d selected"
+    },
+    {
+      "name": "search_hint",
+      "value": "Search by code or name"
+    },
+    {
+      "name": "select",
+      "value": "Add"
+    },
+    {
+      "name": "remove",
+      "value": "Remove"
+    },
+    {
+      "name": "theme",
+      "value": "Appearance"
+    },
+    {
+      "name": "theme_system",
+      "value": "Follow system"
+    },
+    {
+      "name": "theme_light",
+      "value": "Light"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "data_refresh",
+      "value": "Rate refresh"
+    },
+    {
+      "name": "auto_refresh",
+      "value": "Auto refresh"
+    },
+    {
+      "name": "auto_refresh_desc",
+      "value": "Fetch latest rates periodically"
+    },
+    {
+      "name": "refresh_interval",
+      "value": "Refresh interval"
+    },
+    {
+      "name": "every_15m",
+      "value": "Every 15 min"
+    },
+    {
+      "name": "every_30m",
+      "value": "Every 30 min"
+    },
+    {
+      "name": "every_1h",
+      "value": "Every hour"
+    },
+    {
+      "name": "every_3h",
+      "value": "Every 3 hours"
+    },
+    {
+      "name": "every_6h",
+      "value": "Every 6 hours"
+    },
+    {
+      "name": "refresh_now",
+      "value": "Refresh now"
+    },
+    {
+      "name": "last_updated",
+      "value": "Last updated"
+    },
+    {
+      "name": "never",
+      "value": "Never"
+    },
+    {
+      "name": "data_source",
+      "value": "Data source"
+    },
+    {
+      "name": "data_source_desc",
+      "value": "Rates come from free public APIs (e.g. ECB reference rates), updated daily, for everyday reference only. Please refer to bank quotes for actual transactions."
+    },
+    {
+      "name": "about",
+      "value": "About"
+    },
+    {
+      "name": "privacy_policy",
+      "value": "Privacy Policy"
+    },
+    {
+      "name": "user_agreement",
+      "value": "User Agreement"
+    },
+    {
+      "name": "account",
+      "value": "Account"
+    },
+    {
+      "name": "login",
+      "value": "Sign in / Sign up"
+    },
+    {
+      "name": "logout",
+      "value": "Sign out"
+    },
+    {
+      "name": "delete_account",
+      "value": "Delete account"
+    },
+    {
+      "name": "delete_account_confirm",
+      "value": "Your account and data cannot be recovered after deletion. Confirm?"
+    },
+    {
+      "name": "not_logged_in",
+      "value": "Not signed in"
+    },
+    {
+      "name": "login_now",
+      "value": "Sign in now"
+    },
+    {
+      "name": "login_hint",
+      "value": "Sign in for the full experience"
+    },
+    {
+      "name": "email",
+      "value": "Email"
+    },
+    {
+      "name": "password",
+      "value": "Password"
+    },
+    {
+      "name": "password_confirm",
+      "value": "Confirm password"
+    },
+    {
+      "name": "email_hint",
+      "value": "Enter email"
+    },
+    {
+      "name": "password_hint",
+      "value": "Enter password (min 6 chars)"
+    },
+    {
+      "name": "password_confirm_hint",
+      "value": "Enter password again"
+    },
+    {
+      "name": "login_title",
+      "value": "Welcome back"
+    },
+    {
+      "name": "register_title",
+      "value": "Create account"
+    },
+    {
+      "name": "to_register",
+      "value": "No account? Sign up"
+    },
+    {
+      "name": "to_login",
+      "value": "Have an account? Sign in"
+    },
+    {
+      "name": "login_success",
+      "value": "Signed in"
+    },
+    {
+      "name": "register_success",
+      "value": "Account created and signed in"
+    },
+    {
+      "name": "logout_success",
+      "value": "Signed out"
+    },
+    {
+      "name": "delete_success",
+      "value": "Account deleted"
+    },
+    {
+      "name": "auth_error",
+      "value": "Operation failed, check email/password or network"
+    },
+    {
+      "name": "email_invalid",
+      "value": "Invalid email format"
+    },
+    {
+      "name": "pwd_too_short",
+      "value": "Password must be at least 6 characters"
+    },
+    {
+      "name": "pwd_mismatch",
+      "value": "Passwords do not match"
+    },
+    {
+      "name": "agc_not_configured",
+      "value": "AGC Auth is not configured, please follow the project docs"
+    },
+    {
+      "name": "rate_hint",
+      "value": "1 %s = %s %s"
+    },
+    {
+      "name": "tap_to_swap",
+      "value": "Tap a row to make it the base currency"
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "confirm",
+      "value": "OK"
+    },
+    {
+      "name": "version",
+      "value": "Version"
+    },
+    {
+      "name": "liquid_glass",
+      "value": "Liquid glass"
+    },
+    {
+      "name": "liquid_glass_desc",
+      "value": "Frosted glass cards (native liquid glass on HarmonyOS 6 / simulated on older versions)"
+    },
+    {
+      "name": "min_one_currency",
+      "value": "Keep at least one currency"
+    },
+    {
+      "name": "all_currencies",
+      "value": "All currencies"
+    },
+    {
+      "name": "verify_code",
+      "value": "Verification code"
+    },
+    {
+      "name": "verify_code_hint",
+      "value": "Enter email verification code"
+    },
+    {
+      "name": "send_code",
+      "value": "Send code"
+    },
+    {
+      "name": "resend_code",
+      "value": "Resend"
+    },
+    {
+      "name": "code_sent",
+      "value": "Code sent, please check your email"
+    },
+    {
+      "name": "code_required",
+      "value": "Please enter the verification code"
+    },
+    {
+      "name": "added",
+      "value": "✓ Added"
+    },
+    {
+      "name": "consent_title",
+      "value": "User Agreement & Privacy Policy"
+    },
+    {
+      "name": "consent_body",
+      "value": "To provide account services, your email will be processed by HUAWEI AGC Auth Service. Please read and agree to the User Agreement and Privacy Policy before continuing (full text in Settings-About)."
+    },
+    {
+      "name": "consent_agree",
+      "value": "Agree & Continue"
+    },
+    {
+      "name": "consent_disagree",
+      "value": "Not now"
+    },
+    {
+      "name": "consent_required",
+      "value": "Please read and agree to the User Agreement & Privacy Policy first"
+    },
+    {
+      "name": "delete_password_hint",
+      "value": "Enter your password to confirm deletion"
+    },
+    {
+      "name": "delete_confirm_btn",
+      "value": "Delete my account"
+    },
+    {
+      "name": "language",
+      "value": "Language"
+    },
+    {
+      "name": "lang_system",
+      "value": "Follow system"
+    },
+    {
+      "name": "lang_system_restart",
+      "value": "Takes effect after next app launch"
+    },
+    {
+      "name": "module_desc",
+      "value": "RateHub main module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Multi-currency converter"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "RateHub"
+    },
+    {
+      "name": "contact_support",
+      "value": "Contact Support"
+    },
+    {
+      "name": "copied",
+      "value": "Copied"
+    },
+    {
+      "name": "login_hwid",
+      "value": "Sign in with HUAWEI ID"
+    },
+    {
+      "name": "login_hwid_desc",
+      "value": "Use your HUAWEI ID, no sign-up needed"
+    },
+    {
+      "name": "rate_alert",
+      "value": "Rate Alerts"
+    },
+    {
+      "name": "alert_add",
+      "value": "Add alert"
+    },
+    {
+      "name": "alert_empty",
+      "value": "No alerts yet. Set a target rate and get notified when reached."
+    },
+    {
+      "name": "alert_target",
+      "value": "Target currency"
+    },
+    {
+      "name": "alert_rate_hint",
+      "value": "Target rate (1 base = ? target)"
+    },
+    {
+      "name": "alert_above",
+      "value": "Rises to"
+    },
+    {
+      "name": "alert_below",
+      "value": "Falls to"
+    },
+    {
+      "name": "alert_save",
+      "value": "Save"
+    },
+    {
+      "name": "alert_saved",
+      "value": "Alert saved"
+    },
+    {
+      "name": "alert_rate_invalid",
+      "value": "Please enter a valid rate"
+    },
+    {
+      "name": "alert_desc_above",
+      "value": "1 %s rises to %s %s"
+    },
+    {
+      "name": "alert_desc_below",
+      "value": "1 %s falls to %s %s"
+    },
+    {
+      "name": "vip_title",
+      "value": "Premium"
+    },
+    {
+      "name": "vip_status_free",
+      "value": "Free trial: all premium features unlocked"
+    },
+    {
+      "name": "vip_desc",
+      "value": "History charts · Rate alerts · All currencies · No ads"
+    },
+    {
+      "name": "vip_future",
+      "value": "Subscriptions coming soon"
+    },
+    {
+      "name": "chart_unavailable",
+      "value": "No history for this currency (core currencies only)"
+    },
+    {
+      "name": "chart_empty",
+      "value": "No chart data (updated on business days)"
+    }
+  ]
+}
