@@ -52,7 +52,7 @@ DevEco Studio → **File → Open** → 选择本目录 `ratehub/`，等待 hvig
 不配置也能编译运行（汇率换算功能完全可用），只是登录页会提示"未配置 AGC"。步骤见 **[docs/AGC配置指南.md](docs/AGC配置指南.md)**，核心两步：
 
 1. [AGC 控制台](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html) 创建项目与 HarmonyOS 应用（`bundleName` 必须与本工程 `AppScope/app.json5` 中一致），启用**认证服务 → 邮箱认证**；
-2. 下载 `agconnect-services.json` 放入 `AppScope/resources/rawfile/`（工程内已提供占位模板）。
+2. 下载 `agconnect-services.json` 放入 `AppScope/resources/rawfile/`（仓库内模板为 `agconnect-services.example.json`；真实文件含密钥，已被 `.gitignore` 忽略）。
 
 ### 4. 运行
 

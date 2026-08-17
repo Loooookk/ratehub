@@ -9,7 +9,7 @@
 |---|---|---|
 | SDK 依赖 | `entry/oh-package.json5` → `"@hw-agconnect/auth": "^1.0.5"` | ✅ 已配置（仅此一个包，无需 core、无需 hvigor 插件） |
 | 初始化代码 | `entry/src/main/ets/services/AuthService.ets`（`EntryAbility.onCreate` 中调用 `AuthService.init`） | ✅ 已实现 |
-| 配置文件 | `AppScope/resources/rawfile/agconnect-services.json` | ⚠️ 目前是占位模板，需替换为真实文件 |
+| 配置文件 | `AppScope/resources/rawfile/agconnect-services.json`（本地，**已被 .gitignore 忽略**） | ⚠️ 需替换为真实文件；仓库内模板见 `agconnect-services.example.json` |
 
 ## 二、控制台操作步骤（约 10 分钟）
 
@@ -33,7 +33,7 @@
 ### 4. 下载配置文件
 
 1. 「**项目设置**」→「**常规设置**」（或应用信息页）→ 找到 **agconnect-services.json** 下载入口。
-2. 将下载的文件放到：**`AppScope/resources/rawfile/agconnect-services.json`**（覆盖工程内的占位模板）。
+2. 将下载的文件放到：**`AppScope/resources/rawfile/agconnect-services.json`**（若该文件不存在，可先复制仓库内的 `agconnect-services.example.json` 改名）。此文件含密钥，已被 `.gitignore` 忽略，**请勿提交到公开仓库**。
 3. 重新 Build 一次即可。此时 App 内「我的 → 立即登录」即可正常注册/登录。
 
 ## 三、验证清单
