@@ -1,0 +1,96 @@
+{
+  "string": [
+    {
+      "name": "history_title",
+      "value": "换算历史"
+    },
+    {
+      "name": "history_intro",
+      "value": "默认关闭。开启后，仅在本机保留最近 100 条不同的换算记录，包括输入金额、结果、时间、来源和报价日期。"
+    },
+    {
+      "name": "history_enable",
+      "value": "开启本机历史"
+    },
+    {
+      "name": "history_disable",
+      "value": "停止记录"
+    },
+    {
+      "name": "history_off",
+      "value": "停止记录不会删除已有历史。"
+    },
+    {
+      "name": "history_note",
+      "value": "输入或粘贴正数金额后，停顿 1 秒自动记录有报价日期的结果。"
+    },
+    {
+      "name": "history_empty",
+      "value": "暂无换算历史"
+    },
+    {
+      "name": "history_open",
+      "value": "查看历史（%s）"
+    },
+    {
+      "name": "history_close",
+      "value": "收起历史"
+    },
+    {
+      "name": "history_more",
+      "value": "查看详情"
+    },
+    {
+      "name": "history_less",
+      "value": "收起详情"
+    },
+    {
+      "name": "history_clear",
+      "value": "清空本机历史"
+    },
+    {
+      "name": "history_confirm",
+      "value": "永久清空本机的全部换算历史？"
+    },
+    {
+      "name": "history_remove",
+      "value": "删除这条记录"
+    },
+    {
+      "name": "history_remove_confirm",
+      "value": "永久删除这条换算记录？"
+    },
+    {
+      "name": "history_delete",
+      "value": "删除"
+    },
+    {
+      "name": "history_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "history_prev",
+      "value": "上一页"
+    },
+    {
+      "name": "history_next",
+      "value": "下一页"
+    },
+    {
+      "name": "history_date",
+      "value": "报价日 %s"
+    },
+    {
+      "name": "history_fetched",
+      "value": "获取于 %s"
+    },
+    {
+      "name": "history_cache",
+      "value": "缓存报价"
+    },
+    {
+      "name": "history_error",
+      "value": "未能完成操作，请重试。"
+    }
+  ]
+}

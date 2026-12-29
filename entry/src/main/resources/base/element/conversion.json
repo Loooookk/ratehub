@@ -1,0 +1,188 @@
+{
+  "string": [
+    {
+      "name": "cv_title",
+      "value": "汇率通"
+    },
+    {
+      "name": "cv_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "cv_updating",
+      "value": "更新中"
+    },
+    {
+      "name": "cv_fetched",
+      "value": "获取于 %s"
+    },
+    {
+      "name": "cv_cached",
+      "value": "缓存 · %s"
+    },
+    {
+      "name": "cv_failed",
+      "value": "刷新失败，正在使用上次保存的汇率。"
+    },
+    {
+      "name": "cv_offline",
+      "value": "联网已关闭，当前仅显示已保存的汇率。"
+    },
+    {
+      "name": "cv_enable",
+      "value": "开启联网"
+    },
+    {
+      "name": "cv_connect",
+      "value": "联网获取参考汇率"
+    },
+    {
+      "name": "cv_unavailable",
+      "value": "暂时无法获取汇率，请检查网络后重试。"
+    },
+    {
+      "name": "cv_no_rates",
+      "value": "暂无已保存的汇率。联网后可以换算并查看走势。"
+    },
+    {
+      "name": "cv_load",
+      "value": "获取汇率"
+    },
+    {
+      "name": "cv_retry",
+      "value": "重试"
+    },
+    {
+      "name": "cv_rate_source",
+      "value": "参考汇率 · Frankfurter"
+    },
+    {
+      "name": "cv_reference",
+      "value": "参考汇率"
+    },
+    {
+      "name": "cv_base",
+      "value": "基准币种"
+    },
+    {
+      "name": "cv_choose_base",
+      "value": "选择基准币种"
+    },
+    {
+      "name": "cv_amount",
+      "value": "输入金额"
+    },
+    {
+      "name": "cv_input_error",
+      "value": "整数最多 12 位，小数最多 6 位，合计不超过 15 位有效数字。"
+    },
+    {
+      "name": "cv_paste_error",
+      "value": "粘贴失败，保留原金额。请使用 1,234.56 格式或纯数字。"
+    },
+    {
+      "name": "cv_tap",
+      "value": "点按换算结果可切换基准币种"
+    },
+    {
+      "name": "cv_add",
+      "value": "管理币种"
+    },
+    {
+      "name": "cv_results",
+      "value": "换算结果"
+    },
+    {
+      "name": "cv_missing",
+      "value": "暂无该币种报价"
+    },
+    {
+      "name": "cv_quoted",
+      "value": "报价 %s"
+    },
+    {
+      "name": "cv_chart",
+      "value": "走势"
+    },
+    {
+      "name": "cv_chart_label",
+      "value": "查看 %s 的走势"
+    },
+    {
+      "name": "cv_chart_title",
+      "value": "近 30 天走势"
+    },
+    {
+      "name": "cv_chart_loading",
+      "value": "正在加载走势…"
+    },
+    {
+      "name": "cv_chart_error",
+      "value": "暂无可用的走势数据，请稍后重试。"
+    },
+    {
+      "name": "cv_chart_source",
+      "value": "Frankfurter · 按可用报价日期绘制"
+    },
+    {
+      "name": "cv_currencies",
+      "value": "管理币种"
+    },
+    {
+      "name": "cv_search",
+      "value": "搜索货币代码或名称"
+    },
+    {
+      "name": "cv_selected",
+      "value": "已选 %d 种"
+    },
+    {
+      "name": "cv_others",
+      "value": "其他币种"
+    },
+    {
+      "name": "cv_remove",
+      "value": "移除"
+    },
+    {
+      "name": "cv_include",
+      "value": "添加"
+    },
+    {
+      "name": "cv_locked",
+      "value": "基准"
+    },
+    {
+      "name": "cv_no_matches",
+      "value": "未找到匹配的货币"
+    },
+    {
+      "name": "cv_search_results",
+      "value": "搜索结果"
+    },
+    {
+      "name": "cv_all_added",
+      "value": "已添加所有可用币种"
+    },
+    {
+      "name": "cv_base_hint",
+      "value": "在换算页切换基准币种后，即可移除原基准币种。"
+    },
+    {
+      "name": "cv_min",
+      "value": "至少保留两种货币，可先添加新币种再移除。"
+    },
+    {
+      "name": "cv_close",
+      "value": "关闭"
+    },
+    {
+      "name": "cv_fast",
+      "value": "快速切换基准币种"
+    },
+    {
+      "name": "cv_all",
+      "value": "所有币种"
+    }
+  ]
+}

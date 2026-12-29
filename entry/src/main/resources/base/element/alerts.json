@@ -1,0 +1,88 @@
+{
+  "string": [
+    {
+      "name": "alert_title",
+      "value": "到价提醒"
+    },
+    {
+      "name": "alert_description",
+      "value": "仅在应用前台联网刷新时检查。按日参考汇率跨过目标后提醒一次，关闭应用后不检查。"
+    },
+    {
+      "name": "alert_new",
+      "value": "添加提醒"
+    },
+    {
+      "name": "alert_details",
+      "value": "请先手动刷新。两种货币都需有今天或昨天的联网报价（按 UTC）。建好后，仅当两边的报价日期都推进时才检查。"
+    },
+    {
+      "name": "alert_privacy",
+      "value": "规则和记录只保存在本机。通知可能在锁屏上显示币种、汇率、目标值和报价日期。"
+    },
+    {
+      "name": "alert_rise",
+      "value": "涨到或高于"
+    },
+    {
+      "name": "alert_fall",
+      "value": "跌到或低于"
+    },
+    {
+      "name": "alert_limit",
+      "value": "目标汇率"
+    },
+    {
+      "name": "alert_save",
+      "value": "授权通知并保存"
+    },
+    {
+      "name": "alert_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "alert_denied",
+      "value": "未获通知权限，请在系统设置中允许汇率通发送通知。"
+    },
+    {
+      "name": "alert_error",
+      "value": "保存失败，请稍后重试。"
+    },
+    {
+      "name": "alert_invalid",
+      "value": "请选择两种不同的货币，输入正数，整数至多 9 位，小数至多 10 位，共不超过 15 位有效数字。"
+    },
+    {
+      "name": "alert_reached",
+      "value": "当前汇率已满足目标，请修改目标或方向。"
+    },
+    {
+      "name": "alert_full",
+      "value": "本机最多保存 20 条，请先删除旧记录。"
+    },
+    {
+      "name": "alert_exists",
+      "value": "该提醒已存在。"
+    },
+    {
+      "name": "alert_remove",
+      "value": "删除"
+    },
+    {
+      "name": "alert_retry",
+      "value": "重发通知"
+    },
+    {
+      "name": "alert_active",
+      "value": "等待新报价"
+    },
+    {
+      "name": "alert_pending",
+      "value": "已到价，通知未确认送达"
+    },
+    {
+      "name": "alert_sent",
+      "value": "已到价，通知已发布"
+    }
+  ]
+}

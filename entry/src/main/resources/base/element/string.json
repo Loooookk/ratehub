@@ -1,7 +1,15 @@
 {
   "string": [
     {
-      "name": "app_name",
+      "name": "module_desc",
+      "value": "多币种参考汇率换算"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "换算多种货币，查看近 30 天走势"
+    },
+    {
+      "name": "EntryAbility_label",
       "value": "汇率通"
     },
     {
@@ -17,452 +25,184 @@
       "value": "设置"
     },
     {
-      "name": "tab_mine",
-      "value": "我的"
-    },
-    {
-      "name": "amount_hint",
-      "value": "输入金额"
-    },
-    {
-      "name": "base_currency",
-      "value": "基准货币"
-    },
-    {
-      "name": "updated_at",
-      "value": "更新于"
-    },
-    {
-      "name": "updating",
-      "value": "正在更新汇率…"
-    },
-    {
-      "name": "update_failed",
-      "value": "汇率更新失败，已展示缓存数据"
-    },
-    {
-      "name": "offline_cache",
-      "value": "离线缓存"
-    },
-    {
-      "name": "no_data",
-      "value": "暂无数据"
-    },
-    {
-      "name": "add_currencies",
-      "value": "添加币种"
-    },
-    {
-      "name": "selected_count",
-      "value": "已选 %d 种"
-    },
-    {
-      "name": "search_hint",
-      "value": "搜索货币代码或名称"
-    },
-    {
-      "name": "select",
-      "value": "添加"
-    },
-    {
-      "name": "remove",
-      "value": "移除"
-    },
-    {
-      "name": "theme",
-      "value": "外观主题"
-    },
-    {
-      "name": "theme_system",
-      "value": "跟随系统"
-    },
-    {
-      "name": "theme_light",
-      "value": "浅色"
-    },
-    {
-      "name": "theme_dark",
-      "value": "深色"
-    },
-    {
-      "name": "data_refresh",
-      "value": "汇率刷新"
-    },
-    {
-      "name": "auto_refresh",
-      "value": "自动刷新"
-    },
-    {
-      "name": "auto_refresh_desc",
-      "value": "按设定间隔获取最新汇率"
-    },
-    {
-      "name": "refresh_interval",
-      "value": "刷新间隔"
-    },
-    {
-      "name": "every_15m",
-      "value": "每 15 分钟"
-    },
-    {
-      "name": "every_30m",
-      "value": "每 30 分钟"
-    },
-    {
-      "name": "every_1h",
-      "value": "每 1 小时"
-    },
-    {
-      "name": "every_3h",
-      "value": "每 3 小时"
-    },
-    {
-      "name": "every_6h",
-      "value": "每 6 小时"
-    },
-    {
-      "name": "refresh_now",
-      "value": "立即刷新"
-    },
-    {
-      "name": "last_updated",
-      "value": "上次更新"
-    },
-    {
-      "name": "never",
-      "value": "从未"
-    },
-    {
-      "name": "data_source",
-      "value": "数据来源"
-    },
-    {
-      "name": "data_source_desc",
-      "value": "汇率来自公开免费接口（欧洲央行参考汇率等），每日更新，仅供日常参考，实际交易请以银行牌价为准。"
-    },
-    {
-      "name": "about",
-      "value": "关于"
-    },
-    {
-      "name": "privacy_policy",
-      "value": "隐私政策"
-    },
-    {
-      "name": "user_agreement",
-      "value": "用户协议"
-    },
-    {
-      "name": "account",
-      "value": "账号"
-    },
-    {
-      "name": "login",
-      "value": "登录 / 注册"
-    },
-    {
-      "name": "logout",
-      "value": "退出登录"
-    },
-    {
-      "name": "delete_account",
-      "value": "注销账号"
-    },
-    {
-      "name": "delete_account_confirm",
-      "value": "注销后账号与数据将无法恢复，确定注销吗？"
-    },
-    {
-      "name": "not_logged_in",
-      "value": "未登录"
-    },
-    {
-      "name": "login_now",
-      "value": "立即登录"
-    },
-    {
-      "name": "login_hint",
-      "value": "登录后可体验完整功能"
-    },
-    {
-      "name": "email",
-      "value": "邮箱"
-    },
-    {
-      "name": "password",
-      "value": "密码"
-    },
-    {
-      "name": "password_confirm",
-      "value": "确认密码"
-    },
-    {
-      "name": "email_hint",
-      "value": "请输入邮箱"
-    },
-    {
-      "name": "password_hint",
-      "value": "请输入密码（至少 6 位）"
-    },
-    {
-      "name": "password_confirm_hint",
-      "value": "请再次输入密码"
-    },
-    {
-      "name": "login_title",
-      "value": "欢迎回来"
-    },
-    {
-      "name": "register_title",
-      "value": "创建账号"
-    },
-    {
-      "name": "to_register",
-      "value": "没有账号？去注册"
-    },
-    {
-      "name": "to_login",
-      "value": "已有账号？去登录"
-    },
-    {
-      "name": "login_success",
-      "value": "登录成功"
-    },
-    {
-      "name": "register_success",
-      "value": "注册成功，已自动登录"
-    },
-    {
-      "name": "logout_success",
-      "value": "已退出登录"
-    },
-    {
-      "name": "delete_success",
-      "value": "账号已注销"
-    },
-    {
-      "name": "auth_error",
-      "value": "操作失败，请检查邮箱密码或网络"
-    },
-    {
-      "name": "email_invalid",
-      "value": "邮箱格式不正确"
-    },
-    {
-      "name": "pwd_too_short",
-      "value": "密码至少 6 位"
-    },
-    {
-      "name": "pwd_mismatch",
-      "value": "两次输入的密码不一致"
-    },
-    {
-      "name": "agc_not_configured",
-      "value": "AGC 认证服务未配置，请按项目文档完成配置"
-    },
-    {
-      "name": "rate_hint",
-      "value": "1 %s = %s %s"
-    },
-    {
-      "name": "tap_to_swap",
-      "value": "点击币种行可将其设为基准"
-    },
-    {
-      "name": "cancel",
-      "value": "取消"
-    },
-    {
-      "name": "confirm",
-      "value": "确定"
-    },
-    {
-      "name": "version",
-      "value": "版本"
-    },
-    {
-      "name": "liquid_glass",
-      "value": "液态玻璃"
-    },
-    {
-      "name": "liquid_glass_desc",
-      "value": "卡片毛玻璃质感（HarmonyOS 6 原生液态玻璃 / 旧版本模拟）"
-    },
-    {
-      "name": "min_one_currency",
-      "value": "至少保留一种货币"
-    },
-    {
-      "name": "module_desc",
-      "value": "汇率通主模块"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "多国汇率同步换算"
-    },
-    {
-      "name": "EntryAbility_label",
-      "value": "汇率通"
-    },
-    {
-      "name": "all_currencies",
-      "value": "全部货币"
-    },
-    {
-      "name": "verify_code",
-      "value": "邮箱验证码"
-    },
-    {
-      "name": "verify_code_hint",
-      "value": "请输入邮箱验证码"
-    },
-    {
-      "name": "send_code",
-      "value": "发送验证码"
-    },
-    {
-      "name": "resend_code",
-      "value": "重新发送"
-    },
-    {
-      "name": "code_sent",
-      "value": "验证码已发送，请查收邮箱"
-    },
-    {
-      "name": "code_required",
-      "value": "请输入验证码"
-    },
-    {
-      "name": "added",
-      "value": "✓ 已添加"
-    },
-    {
       "name": "consent_title",
-      "value": "用户协议与隐私政策"
+      "value": "获取参考汇率"
     },
     {
       "name": "consent_body",
-      "value": "为提供账号注册登录服务，我们将通过华为 AGC 认证服务处理您的邮箱信息。请阅读并同意《用户协议》与《隐私政策》后再继续（完整文本可在 设置-关于 中查看）。"
+      "value": "换算在本机完成，输入的金额不会上传。联网刷新会访问 Frankfurter，必要时使用 ExchangeRate-API。查看走势还会发送所选货币对和日期范围。"
     },
     {
-      "name": "consent_agree",
-      "value": "同意并继续"
+      "name": "consent_overseas",
+      "value": "两家服务位于境外，会接收网络请求中的 IP 地址。可选择离线使用已缓存的汇率，或在设置中随时关闭联网。"
     },
     {
-      "name": "consent_disagree",
-      "value": "暂不同意"
+      "name": "consent_yes",
+      "value": "同意联网获取境外报价"
     },
     {
-      "name": "consent_required",
-      "value": "请先阅读并同意《用户协议》与《隐私政策》"
+      "name": "consent_no",
+      "value": "不同意，离线使用"
     },
     {
-      "name": "delete_password_hint",
-      "value": "请输入登录密码以确认注销（安全验证）"
+      "name": "privacy",
+      "value": "隐私政策"
     },
     {
-      "name": "delete_confirm_btn",
-      "value": "确认注销"
+      "name": "agreement",
+      "value": "用户协议"
+    },
+    {
+      "name": "close_text",
+      "value": "返回"
+    },
+    {
+      "name": "theme",
+      "value": "外观"
     },
     {
       "name": "language",
       "value": "语言"
     },
     {
-      "name": "lang_system",
+      "name": "system",
       "value": "跟随系统"
     },
     {
-      "name": "lang_system_restart",
-      "value": "跟随系统设置将在下次启动后生效"
+      "name": "light",
+      "value": "浅色"
     },
     {
-      "name": "contact_support",
-      "value": "联系客服"
+      "name": "dark",
+      "value": "深色"
     },
     {
-      "name": "copied",
-      "value": "已复制"
+      "name": "lang_note",
+      "value": "恢复跟随系统后，请重新启动应用。"
     },
     {
-      "name": "login_hwid",
-      "value": "华为账号一键登录"
+      "name": "storage_error",
+      "value": "设置保存失败，请检查可用空间并重试。"
     },
     {
-      "name": "login_hwid_desc",
-      "value": "使用您的华为账号登录，无需注册"
+      "name": "error_setting",
+      "value": "暂时无法切换，请稍后重试。"
     },
     {
-      "name": "rate_alert",
-      "value": "汇率提醒"
+      "name": "connection",
+      "value": "汇率更新"
     },
     {
-      "name": "alert_add",
-      "value": "添加提醒"
+      "name": "online",
+      "value": "允许联网获取汇率"
     },
     {
-      "name": "alert_empty",
-      "value": "暂无提醒，设置目标汇率，达到后通知您"
+      "name": "offline_hint",
+      "value": "已停止联网获取汇率。仍可使用本机保存的报价。"
     },
     {
-      "name": "alert_target",
-      "value": "目标货币"
+      "name": "online_hint",
+      "value": "关闭即停止获取汇率与走势，保留本机已有报价。"
     },
     {
-      "name": "alert_rate_hint",
-      "value": "目标汇率（1 基准 = ? 目标）"
+      "name": "auto",
+      "value": "前台自动刷新"
     },
     {
-      "name": "alert_above",
-      "value": "涨到"
+      "name": "manual_hint",
+      "value": "关闭后，仅手动刷新或查看走势时请求报价。"
     },
     {
-      "name": "alert_below",
-      "value": "跌到"
+      "name": "interval",
+      "value": "刷新间隔"
     },
     {
-      "name": "alert_save",
-      "value": "保存提醒"
+      "name": "hour1",
+      "value": "1 小时"
     },
     {
-      "name": "alert_saved",
-      "value": "提醒已保存"
+      "name": "hour3",
+      "value": "3 小时"
     },
     {
-      "name": "alert_rate_invalid",
-      "value": "请输入有效目标汇率"
+      "name": "hour6",
+      "value": "6 小时"
     },
     {
-      "name": "alert_desc_above",
-      "value": "1 %s 涨到 %s %s"
+      "name": "hour12",
+      "value": "12 小时"
     },
     {
-      "name": "alert_desc_below",
-      "value": "1 %s 跌到 %s %s"
+      "name": "hour24",
+      "value": "24 小时"
     },
     {
-      "name": "vip_title",
-      "value": "高级版"
+      "name": "reference",
+      "value": "不同币种的报价时间可能不同。数据仅供参考，实际成交价以银行或服务机构为准。"
     },
     {
-      "name": "vip_status_free",
-      "value": "免费体验期：全部高级功能开放"
+      "name": "sources",
+      "value": "数据来源"
     },
     {
-      "name": "vip_desc",
-      "value": "历史走势图 · 汇率提醒 · 全部币种 · 去广告"
+      "name": "source_text",
+      "value": "参考汇率及历史走势由 Frankfurter 提供，备用汇率由 ExchangeRate-API 提供。"
     },
     {
-      "name": "vip_future",
-      "value": "订阅功能即将上线"
+      "name": "about",
+      "value": "关于汇率通"
     },
     {
-      "name": "chart_unavailable",
-      "value": "该币种暂无历史走势数据（仅支持核心货币）"
+      "name": "remove_cache",
+      "value": "清除汇率缓存"
     },
     {
-      "name": "chart_empty",
-      "value": "暂无走势数据（工作日更新）"
+      "name": "remove_note",
+      "value": "清除后需手动刷新或等到下次自动刷新才能再次换算。币种和偏好设置会保留。"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "confirm_clear",
+      "value": "清除"
+    },
+    {
+      "name": "cleared",
+      "value": "已清除本机汇率缓存"
+    },
+    {
+      "name": "contact",
+      "value": "反馈与支持"
+    },
+    {
+      "name": "copy_ok",
+      "value": "邮箱已复制"
+    },
+    {
+      "name": "copy_email",
+      "value": "复制客服邮箱"
+    },
+    {
+      "name": "version",
+      "value": "版本"
+    },
+    {
+      "name": "link_failed",
+      "value": "无法打开链接"
+    },
+    {
+      "name": "privacy_controls",
+      "value": "隐私与支持"
+    },
+    {
+      "name": "hide_msg",
+      "value": "关闭提示"
+    },
+    {
+      "name": "source_link",
+      "value": "查看来源网站"
     }
   ]
 }

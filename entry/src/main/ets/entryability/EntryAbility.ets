@@ -1,39 +1,58 @@
-/**
- * 汇率通 · 入口 Ability
- */
-import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Configuration, ConfigurationConstant } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { FoldService } from '../services/FoldService';
 import { ThemeService } from '../services/ThemeService';
 import { LanguageService } from '../services/LanguageService';
 
 export default class EntryAbility extends UIAbility {
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    // 1. 同步应用持久化的主题（浅色/深色/跟随系统），保证首帧配色正确
+  private folds: FoldService = new FoldService();
+  private main?: window.Window;
+
+  onCreate(): void {
     ThemeService.initSync(this.context);
-    // 1.1 同步应用语言（简体中文/English/跟随系统），保证首帧语言正确
     LanguageService.initSync(this.context);
-    // 2. AGC 认证服务不在此初始化：
-    //    隐私合规要求「用户同意《用户协议》与《隐私政策》前不得初始化会收集信息的 SDK」，
-    //    因此改为懒初始化：登录页用户点击同意后由 AuthService.ensureInit() 完成。
+  }
+
+  private syncBars(config: Configuration): void {
+    const dark = config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
+    if (this.main) {
+      this.main.setWindowSystemBarProperties({
+        statusBarColor: dark ? '#0B101D' : '#EAF1FE',
+        navigationBarColor: dark ? '#121A2C' : '#F5F7FC',
+        isStatusBarLightIcon: dark, isNavigationBarLightIcon: dark
+      }).catch(() => console.warn('Using system bar colors'));
+    }
+  }
+
+  onConfigurationUpdate(config: Configuration): void {
+    LanguageService.syncLocale();
+    this.syncBars(config);
+    this.folds.sync();
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', (err: BusinessError) => {
-      if (err.code) {
-        console.error(`[EntryAbility] loadContent failed: ${JSON.stringify(err)}`);
-        return;
-      }
-      console.info('[EntryAbility] loadContent succeeded');
-    });
+    try {
+      this.main = windowStage.getMainWindowSync();
+      this.main.setWindowLayoutFullScreen(false).catch(() => console.warn('Using default safe area'));
+      this.syncBars(this.context.config);
+      this.folds.attach(this.main);
+    } catch {
+      console.warn('Using system window layout');
+    }
+    windowStage.loadContent('pages/Index').catch(() => console.error('Could not open RateHub'));
   }
 
   onWindowStageDestroy(): void {
+    this.folds.detach();
+    this.main = undefined;
   }
 
   onForeground(): void {
+    this.folds.sync();
+    AppStorage.setOrCreate<boolean>('app_foreground', true);
   }
 
   onBackground(): void {
+    AppStorage.setOrCreate<boolean>('app_foreground', false);
   }
 }

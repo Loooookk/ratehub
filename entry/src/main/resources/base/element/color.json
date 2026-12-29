@@ -30,7 +30,7 @@
     },
     {
       "name": "text_tertiary",
-      "value": "#8A93A6"
+      "value": "#556482"
     },
     {
       "name": "text_on_accent",
@@ -62,7 +62,7 @@
     },
     {
       "name": "accent",
-      "value": "#4C6EF5"
+      "value": "#304FC4"
     },
     {
       "name": "accent_soft",
@@ -74,11 +74,11 @@
     },
     {
       "name": "danger",
-      "value": "#E5484D"
+      "value": "#B42F40"
     },
     {
       "name": "success",
-      "value": "#2F9E6E"
+      "value": "#176948"
     },
     {
       "name": "shadow",
@@ -86,7 +86,7 @@
     },
     {
       "name": "tab_unselected",
-      "value": "#8A93A6"
+      "value": "#53627D"
     },
     {
       "name": "key_bg",
@@ -97,8 +97,12 @@
       "value": "#F5F7FC"
     },
     {
-      "name": "huawei_red",
-      "value": "#CF0A2C"
+      "name": "action_bg",
+      "value": "#3454CC"
+    },
+    {
+      "name": "panel",
+      "value": "#FFFFFF"
     }
   ]
 }

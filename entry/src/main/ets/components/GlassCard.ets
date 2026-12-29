@@ -1,65 +1,38 @@
+import { SkinPalette } from '../common/SkinPalette';
 /**
- * 液态玻璃卡片组件
- *
- * 效果分层（自下而上）：
- *  1. backgroundBlurStyle —— 对卡片后方内容做系统级毛玻璃模糊（HarmonyOS 6 上即为原生液态玻璃质感）
- *  2. 半透明玻璃底色 + 1px 高亮描边
- *  3. 顶部斜向高光（模拟玻璃反光）+ 底部内阴影
- *  4. 柔和投影
- *
- * 用法：
- *  GlassCard({ radius: 24 }) {
- *    Column() { ... }
- *  }
+ * Keep the highlight behind card content so it cannot wash out text or intercept gestures.
+ * No percentage-height overlay inside the auto-sized list rows.
  */
 @Component
 export struct GlassCard {
-  /** 圆角半径，默认 24 */
-  @Prop radius: number = 24;
-  /** 是否加深玻璃填充（用于主卡片） */
+  @StorageLink('app_skin') skin: string = 'default';
+  @Prop radius: number = 22;
   @Prop strong: boolean = false;
-  /** 是否显示顶部高光 */
   @Prop sheen: boolean = true;
-  /** 内容 */
   @BuilderParam content: () => void;
 
   build() {
-    Stack({ alignContent: Alignment.Top }) {
-      Column() {
-        this.content();
-      }
-      .width('100%')
-
-      if (this.sheen) {
-        // 斜向镜面高光：只在卡片上半部分叠加，营造液态玻璃反光
-        Column()
-          .width('100%')
-          .height('45%')
-          .linearGradient({
-            angle: 160,
-            colors: [
-              [$r('app.color.glass_highlight'), 0.0],
-              [$r('app.color.glass_highlight'), 0.28],
-              [$r('app.color.glass_fill_weak'), 1.0]
-            ]
-          })
-          .borderRadius({ topLeft: this.radius, topRight: this.radius })
-          .hitTestBehavior(HitTestMode.None)
-      }
+    Column() {
+      this.content();
     }
     .width('100%')
-    .backgroundBlurStyle(BlurStyle.COMPONENT_ULTRA_THICK)
-    .backgroundColor(this.strong ? $r('app.color.glass_fill_strong') : $r('app.color.glass_fill'))
-    .borderRadius(this.radius)
-    .border({
-      width: 1,
-      color: $r('app.color.glass_border')
+    .backgroundBlurStyle(this.skin === 'default' ? BlurStyle.COMPONENT_THICK :
+      this.skin === 'glass' ? BlurStyle.COMPONENT_ULTRA_THIN : BlurStyle.NONE,
+      { scale: this.skin === 'glass' ? 0.14 : 1 })
+    .linearGradient({
+      angle: this.skin === 'glass' ? 128 : this.skin === 'sunset' ? 60 : 155,
+      colors: [
+        [this.sheen || this.skin === 'glass' ? SkinPalette.glassHighlight(this.skin) : SkinPalette.glassFill(this.skin), 0.0],
+        [this.strong ? SkinPalette.glassFillStrong(this.skin) : SkinPalette.glassFill(this.skin), this.skin === 'glass' ? 0.32 : 0.6],
+        [SkinPalette.glassFill(this.skin), 1.0]
+      ]
     })
+    .borderRadius(this.skin === 'glass' ? this.radius + 7 : this.skin === 'celadon' ? 13 : this.radius)
+    .border({ width: this.skin === 'glass' ? 1.6 : 1, color: SkinPalette.glassBorder(this.skin) })
     .shadow({
-      radius: 20,
-      color: $r('app.color.shadow'),
-      offsetX: 0,
-      offsetY: 6
+      radius: this.skin === 'celadon' ? 3 : this.strong ? 16 : 8,
+      color: SkinPalette.shadow(this.skin),
+      offsetY: this.strong ? 5 : 2
     })
   }
 }

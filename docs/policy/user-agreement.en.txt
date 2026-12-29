@@ -1,0 +1,29 @@
+RateHub terms of use
+
+Updated and effective December 29, 2026
+Developer and operator  解于洋
+Contact  xieyy1998@163.com
+
+1. Free use
+
+All features are free. No registration or sign-in is required. You can estimate costs for trips, shopping and daily budgets, choose your currencies and view 30-day or 90-day charts. The first rate download and chart requests require internet access. Read the privacy policy before deciding whether to connect. You can use saved rates offline. Minors should use the app with a guardian’s guidance.
+
+2. Rates and permitted use
+
+Frankfurter and ExchangeRate-API supply reference rates. RateHub calculates and rounds amounts on your device using one source per conversion. Quote dates may differ across currencies. Charts and conversions can use different sources or update times. Holidays, network outages, rate limits and provider changes can delay updates or leave gaps. Check quote dates, fetch times and cache notices.
+
+Results are estimates. RateHub does not exchange money, transfer funds, trade currencies or offer investment advice. Check actual prices and fees with your bank or service provider. Do not disrupt the service, scrape rates in bulk or resell data. External sites have their own terms.
+
+3. Alerts
+
+RateHub checks alerts only after successful foreground updates with sufficiently recent rates. Both quote dates must advance. When a rate moves from outside your target range into it, the app attempts one local notification. Declining notification access leaves conversions available. Checks stop when the app closes. Notifications can be delayed or blocked, and movements between updates may be missed. Do not rely on alerts for trading.
+
+4. Conversion history and appearance
+
+Conversion history is off by default. Turn it on in Settings to keep up to 100 of your latest conversions. Turning it off stops new entries. You can still view saved entries, delete one or clear them all. History stays on this device. RateHub cannot recover it after you clear app data or uninstall the app.
+
+Choose Classic, Liquid Glass, Celadon or Sunset with a light or dark appearance, or follow your system setting. Your skin preference stays on this device.
+
+5. Support and changes
+
+You can turn off online rates, clear cached rates or delete alerts in Settings. We will announce important changes in release notes or in the app. If the service ends, we will handle personal information under applicable law. These terms do not limit your statutory rights. Contact xieyy1998@163.com for help.

@@ -2,10 +2,5 @@
   "name": "entry",
   "version": "1.0.0",
   "description": "汇率通入口模块",
-  "main": "",
-  "author": "",
-  "license": "",
-  "dependencies": {
-    "@hw-agconnect/auth": "^1.0.5"
-  }
+  "dependencies": {}
 }

@@ -1,0 +1,96 @@
+{
+  "string": [
+    {
+      "name": "history_title",
+      "value": "Conversion history"
+    },
+    {
+      "name": "history_intro",
+      "value": "Off by default. Save up to 100 distinct conversions on this device, including amounts, results, times, sources and quote dates."
+    },
+    {
+      "name": "history_enable",
+      "value": "Enable local history"
+    },
+    {
+      "name": "history_disable",
+      "value": "Stop saving"
+    },
+    {
+      "name": "history_off",
+      "value": "Stopping new entries keeps your existing history."
+    },
+    {
+      "name": "history_note",
+      "value": "Type or paste a positive amount and pause for one second. Only results with a quote date are saved."
+    },
+    {
+      "name": "history_empty",
+      "value": "No saved conversions"
+    },
+    {
+      "name": "history_open",
+      "value": "Show history (%s)"
+    },
+    {
+      "name": "history_close",
+      "value": "Hide history"
+    },
+    {
+      "name": "history_more",
+      "value": "Details"
+    },
+    {
+      "name": "history_less",
+      "value": "Hide details"
+    },
+    {
+      "name": "history_clear",
+      "value": "Clear local history"
+    },
+    {
+      "name": "history_confirm",
+      "value": "Permanently clear all conversion history on this device?"
+    },
+    {
+      "name": "history_remove",
+      "value": "Delete this entry"
+    },
+    {
+      "name": "history_remove_confirm",
+      "value": "Permanently delete this conversion?"
+    },
+    {
+      "name": "history_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "history_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "history_prev",
+      "value": "Previous"
+    },
+    {
+      "name": "history_next",
+      "value": "Next"
+    },
+    {
+      "name": "history_date",
+      "value": "Quote date %s"
+    },
+    {
+      "name": "history_fetched",
+      "value": "Fetched %s"
+    },
+    {
+      "name": "history_cache",
+      "value": "Cached quote"
+    },
+    {
+      "name": "history_error",
+      "value": "Could not complete the action. Please try again."
+    }
+  ]
+}

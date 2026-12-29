@@ -1,0 +1,88 @@
+{
+  "string": [
+    {
+      "name": "alert_title",
+      "value": "Rate alerts"
+    },
+    {
+      "name": "alert_description",
+      "value": "Checked only when rates refresh in the foreground. A new daily quote crossing your target sends a single alert."
+    },
+    {
+      "name": "alert_new",
+      "value": "Add alert"
+    },
+    {
+      "name": "alert_details",
+      "value": "Refresh first. Both currencies need online quotes for today or yesterday (UTC). Both quote dates must advance before a new check."
+    },
+    {
+      "name": "alert_privacy",
+      "value": "Rules and records stay on this device. Notifications may show currencies, the rate, target and quote dates on your lock screen."
+    },
+    {
+      "name": "alert_rise",
+      "value": "At or above"
+    },
+    {
+      "name": "alert_fall",
+      "value": "At or below"
+    },
+    {
+      "name": "alert_limit",
+      "value": "Target rate"
+    },
+    {
+      "name": "alert_save",
+      "value": "Allow notifications and save"
+    },
+    {
+      "name": "alert_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "alert_denied",
+      "value": "Notifications are off. Allow RateHub notifications in system settings."
+    },
+    {
+      "name": "alert_error",
+      "value": "Could not save. Please try again."
+    },
+    {
+      "name": "alert_invalid",
+      "value": "Choose two different currencies and a positive target with at most 9 whole digits, 10 decimal places and 15 significant digits."
+    },
+    {
+      "name": "alert_reached",
+      "value": "The current rate already meets this condition. Change your target or direction."
+    },
+    {
+      "name": "alert_full",
+      "value": "You can store up to 20 alerts. Delete an older record first."
+    },
+    {
+      "name": "alert_exists",
+      "value": "This alert already exists."
+    },
+    {
+      "name": "alert_remove",
+      "value": "Delete"
+    },
+    {
+      "name": "alert_retry",
+      "value": "Resend notification"
+    },
+    {
+      "name": "alert_active",
+      "value": "Watching"
+    },
+    {
+      "name": "alert_pending",
+      "value": "Target reached · Delivery unconfirmed"
+    },
+    {
+      "name": "alert_sent",
+      "value": "Target reached · Notification posted"
+    }
+  ]
+}

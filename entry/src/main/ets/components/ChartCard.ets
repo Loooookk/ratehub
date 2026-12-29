@@ -1,115 +1,110 @@
-/**
- * 历史汇率走势图卡片（Canvas 折线图）
- * 高级功能 · VIP 框架：当前免费体验期开放
- */
+import { SkinPalette } from '../common/SkinPalette';
+import { formatRate } from '../model/Currency';
+import { plotHeight } from '../model/Viewport';
+
+/** Place labels in normal layout so that fonts, dates and small prices fit on narrow screens. */
 @Component
 export struct ChartCard {
-  /** 日期标签 */
+  @StorageLink('app_skin') skin: string = 'default';
   @Prop dates: string[] = [];
-  /** 汇率序列 */
   @Prop values: number[] = [];
-  /** 标题（如 USD/CNY） */
   @Prop title: string = '';
-  private settings: RenderingContextSettings = new RenderingContextSettings(true);
-  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  @Prop viewHeight: number = 580;
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
 
   private draw(): void {
     const ctx = this.ctx;
-    const w = ctx.width;
-    const h = ctx.height;
-    ctx.clearRect(0, 0, w, h);
-    if (!this.values || this.values.length < 2) {
+    const width = ctx.width;
+    const height = ctx.height;
+    ctx.clearRect(0, 0, width, height);
+    const count = this.values.length;
+    if (count < 2 || count !== this.dates.length || width <= 24 || height <= 24) {
       return;
     }
-    const padL = 8;
-    const padR = 8;
-    const padT = 14;
-    const padB = 20;
-    const innerW = w - padL - padR;
-    const innerH = h - padT - padB;
-
+    const days = this.dates.map((date: string) => Date.parse(date));
+    const timespan = days[count - 1] - days[0];
+    if (timespan <= 0 || !isFinite(timespan)) {
+      return;
+    }
     let min = this.values[0];
     let max = this.values[0];
-    for (let i = 1; i < this.values.length; i++) {
-      if (this.values[i] < min) {
-        min = this.values[i];
+    for (let i = 0; i < count; i++) {
+      if (!isFinite(this.values[i]) || this.values[i] <= 0 || !isFinite(days[i])) {
+        return;
       }
-      if (this.values[i] > max) {
-        max = this.values[i];
-      }
+      min = Math.min(min, this.values[i]);
+      max = Math.max(max, this.values[i]);
     }
-    if (max - min < 1e-9) {
-      max = min + 1;
-    }
-    const span = max - min;
-    min -= span * 0.08;
-    max += span * 0.08;
-
-    const xAt = (i: number): number => padL + (innerW * i) / (this.values.length - 1);
-    const yAt = (v: number): number => padT + innerH * (1 - (v - min) / (max - min));
-
-    // 渐变填充
-    const gradient = ctx.createLinearGradient(0, padT, 0, h - padB);
-    gradient.addColorStop(0, 'rgba(76, 110, 245, 0.30)');
-    gradient.addColorStop(1, 'rgba(76, 110, 245, 0.02)');
+    const x = (i: number): number => 8 + (width - 16) * (days[i] - days[0]) / timespan;
+    const y = (i: number): number => min === max ? height / 2 :
+      12 + (height - 24) * (max - this.values[i]) / (max - min);
+    const last = count - 1;
+    const line = this.skin === 'glass' ? '#327CDB' : this.skin === 'celadon' ? '#229379' :
+      this.skin === 'sunset' ? '#D15473' : '#5D7DF0';
+    const channels = this.skin === 'glass' ? '50,124,219' : this.skin === 'celadon' ? '34,147,121' :
+      this.skin === 'sunset' ? '209,84,115' : '88,123,241';
+    const fill = ctx.createLinearGradient(0, 0, 0, height);
+    fill.addColorStop(0, 'rgba(' + channels + ', 0.32)');
+    fill.addColorStop(1, 'rgba(' + channels + ', 0.01)');
     ctx.beginPath();
-    ctx.moveTo(xAt(0), yAt(this.values[0]));
-    for (let i = 1; i < this.values.length; i++) {
-      ctx.lineTo(xAt(i), yAt(this.values[i]));
+    ctx.moveTo(x(0), y(0));
+    for (let i = 1; i < count; i++) {
+      ctx.lineTo(x(i), y(i));
     }
-    ctx.lineTo(xAt(this.values.length - 1), h - padB);
-    ctx.lineTo(xAt(0), h - padB);
-    ctx.closePath();
-    ctx.fillStyle = gradient;
-    ctx.fill();
-
-    // 折线
-    ctx.beginPath();
-    ctx.moveTo(xAt(0), yAt(this.values[0]));
-    for (let i = 1; i < this.values.length; i++) {
-      ctx.lineTo(xAt(i), yAt(this.values[i]));
-    }
-    ctx.strokeStyle = '#4C6EF5';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = line;
     ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.5;
     ctx.stroke();
-
-    // 端点圆点
-    ctx.beginPath();
-    ctx.arc(xAt(this.values.length - 1), yAt(this.values[this.values.length - 1]), 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#4C6EF5';
+    ctx.lineTo(x(last), height - 2);
+    ctx.lineTo(x(0), height - 2);
+    ctx.closePath();
+    ctx.fillStyle = fill;
     ctx.fill();
+    ctx.fillStyle = line;
+    ctx.beginPath();
+    ctx.arc(x(last), y(last), 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
-    // 首尾数值标注
-    ctx.font = '11px sans-serif';
-    ctx.fillStyle = 'rgba(90, 100, 122, 1)';
-    ctx.textAlign = 'left';
-    ctx.fillText(this.values[this.values.length - 1].toFixed(4),
-      xAt(this.values.length - 1) + 6, yAt(this.values[this.values.length - 1]) + 4);
-    ctx.textAlign = 'center';
-    if (this.dates.length === this.values.length) {
-      ctx.fillText(this.dates[0], xAt(0), h - 6);
-      ctx.fillText(this.dates[this.dates.length - 1], xAt(this.values.length - 1), h - 6);
+  @Builder
+  endpoint(index: number, start: boolean) {
+    Column({ space: 4 }) {
+      Text(this.dates[index])
+        .fontSize(13)
+        .fontColor(SkinPalette.textSecondary(this.skin))
+      Text(formatRate(this.values[index]))
+        .fontSize(17)
+        .fontWeight(FontWeight.Medium)
+        .fontColor(SkinPalette.textPrimary(this.skin))
     }
+    .layoutWeight(1)
+    .alignItems(start ? HorizontalAlign.Start : HorizontalAlign.End)
   }
 
   build() {
-    Column({ space: 8 }) {
+    Column({ space: 12 }) {
       Text(this.title)
-        .fontSize(15)
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-        .width('100%')
+        .fontSize(24)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(SkinPalette.textPrimary(this.skin))
       Canvas(this.ctx)
         .width('100%')
-        .height(180)
-        .onReady(() => {
-          this.draw();
-        })
+        .height(plotHeight(this.viewHeight))
+        .onReady(() => { this.draw(); })
+        .onAreaChange(() => { this.draw(); })
+      if (this.values.length >= 2 && this.dates.length === this.values.length) {
+        Row({ space: 8 }) {
+          this.endpoint(0, true)
+          this.endpoint(this.values.length - 1, false)
+        }
+        .width('100%')
+      }
+      Text($r('app.string.cv_chart_source'))
+        .fontSize(12)
+        .fontColor(SkinPalette.textSecondary(this.skin))
     }
     .width('100%')
-    .padding(14)
-    .borderRadius(18)
-    .backgroundColor($r('app.color.glass_fill_weak'))
+    .padding({ top: 6, bottom: 12 })
+    .alignItems(HorizontalAlign.Start)
   }
 }

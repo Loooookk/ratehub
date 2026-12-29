@@ -1,0 +1,188 @@
+{
+  "string": [
+    {
+      "name": "cv_title",
+      "value": "RateHub"
+    },
+    {
+      "name": "cv_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "cv_updating",
+      "value": "Updating"
+    },
+    {
+      "name": "cv_fetched",
+      "value": "Fetched %s"
+    },
+    {
+      "name": "cv_cached",
+      "value": "Cached · %s"
+    },
+    {
+      "name": "cv_failed",
+      "value": "Update failed. Using saved rates."
+    },
+    {
+      "name": "cv_offline",
+      "value": "Online access is off. Showing saved rates only."
+    },
+    {
+      "name": "cv_enable",
+      "value": "Go online"
+    },
+    {
+      "name": "cv_connect",
+      "value": "Get reference rates online"
+    },
+    {
+      "name": "cv_unavailable",
+      "value": "Rates are unavailable. Check your connection and try again."
+    },
+    {
+      "name": "cv_no_rates",
+      "value": "No saved rates. Go online to convert currencies and view trends."
+    },
+    {
+      "name": "cv_load",
+      "value": "Get rates"
+    },
+    {
+      "name": "cv_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "cv_rate_source",
+      "value": "Reference rates · Frankfurter"
+    },
+    {
+      "name": "cv_reference",
+      "value": "Reference rates"
+    },
+    {
+      "name": "cv_base",
+      "value": "Base currency"
+    },
+    {
+      "name": "cv_choose_base",
+      "value": "Choose base currency"
+    },
+    {
+      "name": "cv_amount",
+      "value": "Enter amount"
+    },
+    {
+      "name": "cv_input_error",
+      "value": "Use up to 12 whole digits, 6 decimal places and 15 significant digits in total."
+    },
+    {
+      "name": "cv_paste_error",
+      "value": "Paste rejected. Amount unchanged. Use digits or a number like 1,234.56."
+    },
+    {
+      "name": "cv_tap",
+      "value": "Tap a result to change the base currency"
+    },
+    {
+      "name": "cv_add",
+      "value": "Manage"
+    },
+    {
+      "name": "cv_results",
+      "value": "Conversions"
+    },
+    {
+      "name": "cv_missing",
+      "value": "Rate unavailable"
+    },
+    {
+      "name": "cv_quoted",
+      "value": "Quoted %s"
+    },
+    {
+      "name": "cv_chart",
+      "value": "Chart"
+    },
+    {
+      "name": "cv_chart_label",
+      "value": "View %s chart"
+    },
+    {
+      "name": "cv_chart_title",
+      "value": "Last 30 days"
+    },
+    {
+      "name": "cv_chart_loading",
+      "value": "Loading history…"
+    },
+    {
+      "name": "cv_chart_error",
+      "value": "No history available. Please try again later."
+    },
+    {
+      "name": "cv_chart_source",
+      "value": "Frankfurter · Available quote dates"
+    },
+    {
+      "name": "cv_currencies",
+      "value": "Currencies"
+    },
+    {
+      "name": "cv_search",
+      "value": "Search by code or name"
+    },
+    {
+      "name": "cv_selected",
+      "value": "Selected (%d)"
+    },
+    {
+      "name": "cv_others",
+      "value": "Other currencies"
+    },
+    {
+      "name": "cv_remove",
+      "value": "Remove"
+    },
+    {
+      "name": "cv_include",
+      "value": "Add"
+    },
+    {
+      "name": "cv_locked",
+      "value": "Base"
+    },
+    {
+      "name": "cv_no_matches",
+      "value": "No matching currencies"
+    },
+    {
+      "name": "cv_search_results",
+      "value": "Search results"
+    },
+    {
+      "name": "cv_all_added",
+      "value": "All available currencies added"
+    },
+    {
+      "name": "cv_base_hint",
+      "value": "Change the base on the converter to remove your current base currency."
+    },
+    {
+      "name": "cv_min",
+      "value": "Keep at least two currencies. Add a new currency before removing one."
+    },
+    {
+      "name": "cv_close",
+      "value": "Close"
+    },
+    {
+      "name": "cv_fast",
+      "value": "Switch base currency"
+    },
+    {
+      "name": "cv_all",
+      "value": "All currencies"
+    }
+  ]
+}

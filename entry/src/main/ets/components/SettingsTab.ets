@@ -1,603 +1,277 @@
-/**
- * 设置页：外观主题（浅色/深色/跟随系统）、汇率刷新、关于
- */
-import { promptAction } from '@kit.ArkUI';
+import { SkinPicker } from './SkinPicker';
+import { SkinPalette } from '../common/SkinPalette';
 import { common } from '@kit.AbilityKit';
-import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
-import { AlertService, AlertItem } from '../services/AlertService';
-import { getCurrency } from '../model/Currency';
+import { pasteboard } from '@kit.BasicServicesKit';
+import { HistorySettings } from './HistorySettings';
+import { AlertSettings } from './AlertSettings';
 import { GlassCard } from './GlassCard';
-import { SettingsService } from '../services/SettingsService';
+import { SettingsService, AppKeys } from '../services/SettingsService';
 import { RateService } from '../services/RateService';
 import { ThemeService } from '../services/ThemeService';
 import { LanguageService } from '../services/LanguageService';
-import { formatUpdateTime } from '../model/Currency';
-import { PrefKeys, ThemeMode, LangMode, DEFAULT_REFRESH_MIN, REFRESH_OPTIONS, APP_VERSION } from '../common/Constants';
-import { PRIVACY_POLICY_TEXT, USER_AGREEMENT_TEXT, SUPPORT_EMAIL } from '../common/LegalText';
+import { NetworkPolicy } from '../services/NetworkPolicy';
+import { PrefKeys, ThemeMode, LangMode, DEFAULT_REFRESH_MIN, REFRESH_OPTIONS, APP_VERSION, FILING_NUMBER } from '../common/Constants';
+import { SUPPORT_EMAIL } from '../common/LegalText';
 
 @Component
 export struct SettingsTab {
+  @StorageLink('app_skin') skin: string = 'default';
   @StorageLink('app_theme_mode') theme: string = ThemeMode.SYSTEM;
-  @StorageLink('app_rate_ts') rateTs: number = 0;
-  @StorageLink('app_rate_source') rateSource: string = '';
-  @StorageLink('app_refreshing') refreshing: boolean = false;
-  @State autoRefresh: boolean = true;
-  @State intervalMin: number = DEFAULT_REFRESH_MIN;
-  @State langMode: string = LangMode.SYSTEM;
-  @State showLegal: boolean = false;
-  @State legalKind: string = 'privacy'; // 'privacy' | 'agreement'
-  @State alerts: AlertItem[] = [];
-  @State showAlertSheet: boolean = false;
-  @State alertTarget: string = 'CNY';
-  @State alertRate: string = '';
-  @State alertDir: string = 'above';
-  @StorageLink('app_base_currency') base: string = 'USD';
-  @StorageLink('app_selected_currencies') selected: string[] = [];
+  @StorageLink('app_lang_mode') language: string = LangMode.SYSTEM;
+  @StorageLink('app_network_allowed') online: boolean = false;
+  @StorageLink('app_auto_refresh') autoRefresh: boolean = true;
+  @StorageLink('app_interval') minutes: number = DEFAULT_REFRESH_MIN;
+  @StorageLink('app_rate_ts') fetchedAt: number = 0;
+  @State clearConfirm: boolean = false;
+  @State langRestart: boolean = false;
+  @State saving: boolean = false;
 
-  aboutToAppear(): void {
-    this.loadSettings();
+  private context(): common.UIAbilityContext {
+    return this.getUIContext().getHostContext() as common.UIAbilityContext;
   }
 
-  private async loadSettings(): Promise<void> {
-    const ctx = getContext(this) as common.UIAbilityContext;
-    this.autoRefresh = await SettingsService.getBoolean(ctx, PrefKeys.AUTO_REFRESH, true);
-    this.intervalMin = await SettingsService.getNumber(ctx, PrefKeys.REFRESH_INTERVAL, DEFAULT_REFRESH_MIN);
-    this.langMode = await SettingsService.getString(ctx, PrefKeys.LANG, LangMode.SYSTEM);
-    this.alerts = await AlertService.list(ctx);
-  }
-
-  private changeTheme(mode: string): void {
-    this.theme = mode;
-    ThemeService.setMode(getContext(this) as common.UIAbilityContext, mode);
-  }
-
-  private changeLanguage(mode: string): void {
-    this.langMode = mode;
-    LanguageService.setMode(getContext(this) as common.UIAbilityContext, mode);
-    if (mode === LangMode.SYSTEM) {
-      // 'default'（跟随系统）按官方文档在下次启动后生效
-      promptAction.showToast({ message: $r('app.string.lang_system_restart') });
+  private toast(message: Resource): void {
+    try {
+      this.getUIContext().getPromptAction().showToast({ message: message });
+    } catch {
+      console.warn('Toast unavailable');
     }
   }
 
-  private async addAlert(): Promise<void> {
-    const v = parseFloat(this.alertRate);
-    if (isNaN(v) || v <= 0) {
-      promptAction.showToast({ message: $r('app.string.alert_rate_invalid') });
+  private async toggleNetwork(value: boolean): Promise<void> {
+    if (this.saving || value === this.online) {
       return;
     }
-    const item = new AlertItem();
-    item.base = this.base;
-    item.target = this.alertTarget;
-    item.rate = v;
-    item.direction = this.alertDir;
-    await AlertService.add(getContext(this) as common.UIAbilityContext, item);
-    this.alerts = await AlertService.list(getContext(this) as common.UIAbilityContext);
-    this.showAlertSheet = false;
-    this.alertRate = '';
-    promptAction.showToast({ message: $r('app.string.alert_saved') });
+    if (value) {
+      NetworkPolicy.ensureAllowed();
+    } else {
+      this.saving = true;
+      await NetworkPolicy.choose(this.context(), false);
+      this.saving = false;
+    }
   }
 
-  private async removeAlert(index: number): Promise<void> {
-    const ctx = getContext(this) as common.UIAbilityContext;
-    await AlertService.removeAt(ctx, index);
-    this.alerts = await AlertService.list(ctx);
+  private async clearRates(): Promise<void> {
+    this.clearConfirm = false;
+    RateService.cancelPending();
+    AppStorage.setOrCreate<string>(AppKeys.RATES, '{}');
+    AppStorage.setOrCreate<string>(AppKeys.RATE_DATES, '{}');
+    AppStorage.setOrCreate<string>(AppKeys.RATE_SOURCE, '');
+    AppStorage.setOrCreate<number>(AppKeys.RATE_TS, 0);
+    AppStorage.setOrCreate<boolean>('app_refresh_failed', false);
+    if (await SettingsService.putString(this.context(), PrefKeys.RATE_CACHE, '')) {
+      this.toast($r('app.string.cleared'));
+    }
   }
 
-  private openLegal(kind: string): void {
-    this.legalKind = kind;
-    this.showLegal = true;
+  private async copyContact(): Promise<void> {
+    try {
+      await pasteboard.getSystemPasteboard().setData(pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, SUPPORT_EMAIL));
+      this.toast($r('app.string.copy_ok'));
+    } catch {
+      this.toast($r('app.string.error_setting'));
+    }
   }
 
-  private copySupportEmail(): void {
-    const paste = pasteboard.getSystemPasteboard();
-    const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, SUPPORT_EMAIL);
-    paste.setData(data).then(() => {
-      promptAction.showToast({ message: $r('app.string.copied') });
-    }).catch((err: BusinessError) => {
-      console.error(`[Settings] copy email failed: ${JSON.stringify(err)}`);
-    });
-  }
-
-  private intervalLabel(min: number): ResourceStr {
-    if (min === 15) {
-      return $r('app.string.every_15m');
+  private label(value: number): Resource {
+    if (value === 60) {
+      return $r('app.string.hour1');
+    } else if (value === 180) {
+      return $r('app.string.hour3');
+    } else if (value === 360) {
+      return $r('app.string.hour6');
+    } else if (value === 720) {
+      return $r('app.string.hour12');
     }
-    if (min === 30) {
-      return $r('app.string.every_30m');
-    }
-    if (min === 60) {
-      return $r('app.string.every_1h');
-    }
-    if (min === 180) {
-      return $r('app.string.every_3h');
-    }
-    return $r('app.string.every_6h');
+    return $r('app.string.hour24');
   }
 
   @Builder
-  ThemeOptionRow(label: ResourceStr, mode: string) {
-    Row({ space: 10 }) {
-      Text(label)
-        .fontSize(15)
-        .fontColor($r('app.color.text_primary'))
-        .layoutWeight(1)
-      if (this.theme === mode) {
-        Text('✓')
-          .fontSize(17)
-          .fontColor($r('app.color.accent'))
-      }
+  section(title: Resource) {
+    Text(title).fontSize(14).fontWeight(FontWeight.Bold).fontColor(SkinPalette.accent(this.skin))
+      .width('100%').padding({ top: 3, bottom: 4 })
+  }
+
+  @Builder
+  note(content: Resource) {
+    Text(content).fontSize(13).lineHeight(20).fontColor(SkinPalette.textSecondary(this.skin)).width('100%')
+  }
+
+  @Builder
+  option(label: ResourceStr, kind: string, mode: string) {
+    Button({ type: ButtonType.Normal }) {
+      Text(label).fontSize(14).fontWeight(FontWeight.Medium).maxLines(2)
+        .fontColor(((kind === 'theme' ? this.theme : this.language) === mode) ? Color.White : SkinPalette.textPrimary(this.skin)).textAlign(TextAlign.Center)
     }
-    .width('100%')
-    .padding({ left: 16, right: 16, top: 13, bottom: 13 })
-    .borderRadius(14)
-    .backgroundColor($r('app.color.glass_fill_weak'))
+    .layoutWeight(1).constraintSize({ minHeight: 46 }).padding({ left: 3, right: 3, top: 6, bottom: 6 })
+    .backgroundColor(((kind === 'theme' ? this.theme : this.language) === mode) ? SkinPalette.actionBg(this.skin) : SkinPalette.keyBg(this.skin)).borderRadius(14)
     .onClick(() => {
-      this.changeTheme(mode);
+      if (kind === 'theme') {
+        if (!ThemeService.setMode(this.context(), mode)) {
+          this.toast($r('app.string.error_setting'));
+        }
+      } else if (LanguageService.setMode(this.context(), mode)) {
+        this.langRestart = mode === LangMode.SYSTEM;
+      } else {
+        this.toast($r('app.string.error_setting'));
+      }
     })
   }
 
   @Builder
-  LangOptionRow(label: ResourceStr, mode: string) {
-    Row({ space: 10 }) {
-      Text(label)
-        .fontSize(15)
-        .fontColor($r('app.color.text_primary'))
-        .layoutWeight(1)
-      if (this.langMode === mode) {
-        Text('✓')
-          .fontSize(17)
-          .fontColor($r('app.color.accent'))
-      }
+  documentLink(label: Resource, key: string) {
+    Row() {
+      Text(label).fontSize(16).fontColor(SkinPalette.textPrimary(this.skin)).layoutWeight(1)
+      Text('›').fontSize(22).fontColor(SkinPalette.textSecondary(this.skin))
     }
-    .width('100%')
-    .padding({ left: 16, right: 16, top: 13, bottom: 13 })
-    .borderRadius(14)
-    .backgroundColor($r('app.color.glass_fill_weak'))
-    .onClick(() => {
-      this.changeLanguage(mode);
-    })
+    .width('100%').constraintSize({ minHeight: 44 }).accessibilityGroup(true)
+    .onClick(() => { AppStorage.setOrCreate<string>('app_document', key); })
   }
 
   @Builder
-  IntervalRow(min: number) {
-    Row({ space: 10 }) {
-      Text(this.intervalLabel(min))
-        .fontSize(15)
-        .fontColor($r('app.color.text_primary'))
-        .layoutWeight(1)
-      if (this.intervalMin === min) {
-        Text('✓')
-          .fontSize(17)
-          .fontColor($r('app.color.accent'))
-      }
-    }
-    .width('100%')
-    .padding({ left: 16, right: 16, top: 13, bottom: 13 })
-    .borderRadius(14)
-    .backgroundColor($r('app.color.glass_fill_weak'))
-    .onClick(() => {
-      this.intervalMin = min;
-      const ctx = getContext(this) as common.UIAbilityContext;
-      SettingsService.putNumber(ctx, PrefKeys.REFRESH_INTERVAL, min);
-    })
-  }
-
-  @Builder
-  AlertSheet() {
-    Column({ space: 12 }) {
-      Text($r('app.string.alert_target'))
-        .fontSize(13)
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
-      // 目标货币 chips
-      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start }) {
-        ForEach(this.selected, (code: string) => {
-          Text(code)
-            .fontSize(13)
-            .fontColor(this.alertTarget === code ? $r('app.color.text_on_accent') : $r('app.color.text_primary'))
-            .backgroundColor(this.alertTarget === code ? $r('app.color.accent') : $r('app.color.glass_fill_weak'))
-            .padding({ left: 14, right: 14, top: 7, bottom: 7 })
-            .borderRadius(16)
-            .margin({ right: 8, bottom: 8 })
-            .onClick(() => {
-              this.alertTarget = code;
-            })
-        }, (code: string) => code)
-      }
-      .width('100%')
-
-      TextInput({ text: this.alertRate, placeholder: $r('app.string.alert_rate_hint') })
-        .fontSize(15)
-        .fontColor($r('app.color.text_primary'))
-        .placeholderColor($r('app.color.text_tertiary'))
-        .caretColor($r('app.color.accent'))
-        .backgroundColor($r('app.color.glass_fill_weak'))
-        .borderRadius(14)
-        .height(46)
-        .padding({ left: 14, right: 14 })
-        .onChange((v: string) => {
-          let clean = v.replace(/[^0-9.]/g, '');
-          const parts = clean.split('.');
-          if (parts.length > 2) {
-            clean = `${parts[0]}.${parts.slice(1).join('')}`;
-          }
-          this.alertRate = clean;
-        })
-
-      Row({ space: 10 }) {
-        Text($r('app.string.alert_above'))
-          .fontSize(14)
-          .fontColor(this.alertDir === 'above' ? $r('app.color.text_on_accent') : $r('app.color.text_primary'))
-          .backgroundColor(this.alertDir === 'above' ? $r('app.color.accent') : $r('app.color.glass_fill_weak'))
-          .padding({ left: 18, right: 18, top: 9, bottom: 9 })
-          .borderRadius(18)
-          .onClick(() => {
-            this.alertDir = 'above';
-          })
-        Text($r('app.string.alert_below'))
-          .fontSize(14)
-          .fontColor(this.alertDir === 'below' ? $r('app.color.text_on_accent') : $r('app.color.text_primary'))
-          .backgroundColor(this.alertDir === 'below' ? $r('app.color.accent') : $r('app.color.glass_fill_weak'))
-          .padding({ left: 18, right: 18, top: 9, bottom: 9 })
-          .borderRadius(18)
-          .onClick(() => {
-            this.alertDir = 'below';
-          })
-      }
-
+  onlineOptions() {
+    this.section($r('app.string.connection'))
+    Row({ space: 8 }) {
+      Text($r('app.string.online')).fontSize(16).layoutWeight(1).fontColor(SkinPalette.textPrimary(this.skin))
+      // An explicit button keeps the switch from appearing enabled before the user consents.
       Button() {
-        Text($r('app.string.alert_save'))
-          .fontSize(15)
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_on_accent'))
+        Row() {
+          Circle().width(23).height(23).fill(Color.White)
+        }
+        .width(50).height(30).padding(3)
+        .justifyContent(this.online ? FlexAlign.End : FlexAlign.Start)
+        .backgroundColor(this.online ? SkinPalette.actionBg(this.skin) : SkinPalette.tabUnselected(this.skin)).borderRadius(16)
       }
-      .width('100%')
-      .height(46)
-      .backgroundColor($r('app.color.accent'))
-      .borderRadius(23)
-      .onClick(() => {
-        this.addAlert();
-      })
+      .height(44).width(54).backgroundColor(Color.Transparent).enabled(!this.saving)
+      .accessibilityText(this.online ? $r('app.string.online_hint') : $r('app.string.offline_hint'))
+      .onClick(() => { this.toggleNetwork(!this.online); })
+    }.width('100%')
+    if (this.online) {
+      this.note($r('app.string.online_hint'))
+    } else {
+      this.note($r('app.string.offline_hint'))
     }
-    .width('100%')
-    .height('100%')
-    .padding({ left: 20, right: 20, top: 16 })
-    .alignItems(HorizontalAlign.Start)
+    if (this.online) {
+      Divider().color(SkinPalette.divider(this.skin)).margin({ top: 6, bottom: 6 })
+      Row({ space: 8 }) {
+        Text($r('app.string.auto')).fontSize(16).layoutWeight(1).fontColor(SkinPalette.textPrimary(this.skin))
+        Toggle({ type: ToggleType.Switch, isOn: this.autoRefresh })
+          .selectedColor(SkinPalette.actionBg(this.skin)).accessibilityText($r('app.string.auto'))
+          .onChange((on: boolean) => {
+            this.autoRefresh = on;
+            SettingsService.putBoolean(this.context(), PrefKeys.AUTO_REFRESH, on);
+          })
+      }.width('100%').constraintSize({ minHeight: 44 })
+      this.note($r('app.string.manual_hint'))
+      if (this.autoRefresh) {
+        Text($r('app.string.interval')).fontSize(14).fontColor(SkinPalette.textSecondary(this.skin))
+          .margin({ top: 10 }).width('100%')
+        Flex({ wrap: FlexWrap.Wrap }) {
+          ForEach(REFRESH_OPTIONS, (min: number) => {
+            Button(this.label(min)).height(42).fontSize(14).margin({ right: 6, bottom: 6 })
+              .fontColor(this.minutes === min ? Color.White : SkinPalette.textPrimary(this.skin))
+              .backgroundColor(this.minutes === min ? SkinPalette.actionBg(this.skin) : SkinPalette.keyBg(this.skin))
+              .onClick(() => {
+                this.minutes = min;
+                SettingsService.putNumber(this.context(), PrefKeys.REFRESH_INTERVAL, min);
+              })
+          }, (min: number) => min.toString())
+        }.width('100%')
+      }
+    }
+    if (this.clearConfirm) {
+      this.confirmation()
+    } else if (this.fetchedAt > 0) {
+      Button($r('app.string.remove_cache')).width('100%').height(44).fontSize(15)
+        .fontColor($r('app.color.danger')).backgroundColor(SkinPalette.keyBg(this.skin))
+        .onClick(() => { this.clearConfirm = true; })
+    }
   }
 
   @Builder
-  LegalSheet() {
-    Column() {
-      Scroll() {
-        Text(this.legalKind === 'privacy' ? PRIVACY_POLICY_TEXT : USER_AGREEMENT_TEXT)
-          .fontSize(13)
-          .fontColor($r('app.color.text_secondary'))
-          .lineHeight(20)
-          .width('100%')
-      }
-      .layoutWeight(1)
-      .scrollBar(BarState.Auto)
-      .edgeEffect(EdgeEffect.Spring)
-    }
-    .width('100%')
-    .height('100%')
-    .padding({ left: 20, right: 20 })
+  confirmation() {
+      Column({ space: 16 }) {
+        Text($r('app.string.remove_cache')).fontSize(18).fontWeight(FontWeight.Bold)
+          .fontColor(SkinPalette.textPrimary(this.skin))
+        this.note($r('app.string.remove_note'))
+        Row({ space: 10 }) {
+          Button($r('app.string.cancel')).layoutWeight(1).height(48).fontColor(SkinPalette.textPrimary(this.skin))
+            .backgroundColor(SkinPalette.keyBg(this.skin)).onClick(() => { this.clearConfirm = false; })
+          Button($r('app.string.confirm_clear')).layoutWeight(1).height(48).fontColor(Color.White)
+            .backgroundColor('#B42F40').onClick(() => { this.clearRates(); })
+        }.width('100%')
+      }.padding({ top: 8, bottom: 6 }).width('100%')
   }
 
   build() {
     Column() {
-      Text($r('app.string.tab_settings'))
-        .fontSize(22)
-        .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.text_primary'))
-        .width('100%')
-        .padding({ left: 20, right: 20, top: 12, bottom: 4 })
-
+      Text($r('app.string.tab_settings')).fontSize(25).fontWeight(FontWeight.Bold).fontColor(SkinPalette.textPrimary(this.skin))
+        .width('100%').padding({ left: 20, right: 20, top: 14, bottom: 12 })
       Scroll() {
-        Column({ space: 12 }) {
-          // 外观主题
-          GlassCard({ radius: 22 }) {
+        Column({ space: 14 }) {
+          GlassCard() {
             Column({ space: 8 }) {
-              Text($r('app.string.theme'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-              this.ThemeOptionRow($r('app.string.theme_system'), ThemeMode.SYSTEM)
-              this.ThemeOptionRow($r('app.string.theme_light'), ThemeMode.LIGHT)
-              this.ThemeOptionRow($r('app.string.theme_dark'), ThemeMode.DARK)
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
+              this.section($r('app.string.theme'))
+              Row({ space: 6 }) {
+                this.option($r('app.string.system'), 'theme', ThemeMode.SYSTEM)
+                this.option($r('app.string.light'), 'theme', ThemeMode.LIGHT)
+                this.option($r('app.string.dark'), 'theme', ThemeMode.DARK)
+              }.width('100%')
+              Divider().color(SkinPalette.divider(this.skin)).margin({ top: 8, bottom: 4 })
+              SkinPicker()
+              Divider().color(SkinPalette.divider(this.skin)).margin({ top: 8, bottom: 4 })
+              this.section($r('app.string.language'))
+              Row({ space: 6 }) {
+                this.option($r('app.string.system'), 'language', LangMode.SYSTEM)
+                this.option('简体中文', 'language', LangMode.ZH)
+                this.option('English', 'language', LangMode.EN)
+              }.width('100%')
+              if (this.langRestart) {
+                this.note($r('app.string.lang_note'))
+              }
+            }.width('100%').padding(16)
           }
-
-          // 语言
-          GlassCard({ radius: 22 }) {
+          GlassCard() {
             Column({ space: 8 }) {
-              Text($r('app.string.language'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-              this.LangOptionRow($r('app.string.lang_system'), LangMode.SYSTEM)
-              this.LangOptionRow('简体中文', LangMode.ZH)
-              this.LangOptionRow('English', LangMode.EN)
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
+              this.onlineOptions()
+            }.width('100%').padding(16)
           }
-
-          // 汇率提醒（高级功能 · 免费体验期开放）
-          GlassCard({ radius: 22 }) {
+          GlassCard() {
+            Column() {
+              HistorySettings()
+            }.width('100%').padding(16)
+          }
+          AlertSettings()
+          GlassCard() {
             Column({ space: 8 }) {
-              Text($r('app.string.rate_alert'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-
-              if (this.alerts.length === 0) {
-                Text($r('app.string.alert_empty'))
-                  .fontSize(12)
-                  .fontColor($r('app.color.text_tertiary'))
-                  .width('100%')
-                  .padding({ left: 16, right: 16, top: 10, bottom: 10 })
-              }
-
-              ForEach(this.alerts, (item: AlertItem, index: number) => {
-                Row({ space: 10 }) {
-                  Text(item.direction === 'above'
-                    ? $r('app.string.alert_desc_above', item.base, `${item.rate}`, item.target)
-                    : $r('app.string.alert_desc_below', item.base, `${item.rate}`, item.target))
-                    .fontSize(14)
-                    .fontColor($r('app.color.text_primary'))
-                    .layoutWeight(1)
-                  Text('✕')
-                    .fontSize(14)
-                    .fontColor($r('app.color.danger'))
-                    .padding(6)
-                    .onClick(() => {
-                      this.removeAlert(index);
-                    })
-                }
-                .width('100%')
-                .padding({ left: 16, right: 10, top: 10, bottom: 10 })
-                .borderRadius(14)
-                .backgroundColor($r('app.color.glass_fill_weak'))
-              }, (item: AlertItem, index: number) => `${item.base}-${item.target}-${item.rate}-${index}`)
-
-              Row() {
-                Text($r('app.string.alert_add'))
-                  .fontSize(14)
-                  .fontColor($r('app.color.accent'))
-                Blank()
-                Text('›')
-                  .fontSize(16)
-                  .fontColor($r('app.color.text_tertiary'))
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-              .onClick(() => {
-                this.showAlertSheet = true;
-              })
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
+              this.section($r('app.string.sources'))
+              this.note($r('app.string.source_text'))
+              this.note($r('app.string.reference'))
+              Hyperlink('https://frankfurter.dev/', 'Frankfurter').color(SkinPalette.accent(this.skin)).width('100%')
+              Hyperlink('https://www.exchangerate-api.com', 'Rates By Exchange Rate API')
+                .color(SkinPalette.accent(this.skin)).width('100%')
+            }.width('100%').padding(16)
           }
-
-          // 汇率刷新
-          GlassCard({ radius: 22 }) {
-            Column({ space: 8 }) {
-              Text($r('app.string.data_refresh'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-
-              Row({ space: 10 }) {
-                Column({ space: 2 }) {
-                  Text($r('app.string.auto_refresh'))
-                    .fontSize(15)
-                    .fontColor($r('app.color.text_primary'))
-                  Text($r('app.string.auto_refresh_desc'))
-                    .fontSize(11)
-                    .fontColor($r('app.color.text_tertiary'))
-                }
-                .alignItems(HorizontalAlign.Start)
-                .layoutWeight(1)
-
-                Toggle({ type: ToggleType.Switch, isOn: this.autoRefresh })
-                  .selectedColor($r('app.color.accent'))
-                  .onChange((on: boolean) => {
-                    this.autoRefresh = on;
-                    const ctx = getContext(this) as common.UIAbilityContext;
-                    SettingsService.putBoolean(ctx, PrefKeys.AUTO_REFRESH, on);
-                  })
+          GlassCard() {
+            Column({ space: 4 }) {
+              this.section($r('app.string.privacy_controls'))
+              this.documentLink($r('app.string.privacy'), 'privacy')
+              this.documentLink($r('app.string.agreement'), 'terms')
+              Divider().color(SkinPalette.divider(this.skin))
+              Row({ space: 6 }) {
+                Text($r('app.string.contact')).fontSize(14).fontColor(SkinPalette.textPrimary(this.skin)).layoutWeight(1)
+                Text(SUPPORT_EMAIL).fontSize(14).fontColor(SkinPalette.accent(this.skin))
+              }.width('100%').constraintSize({ minHeight: 48 }).accessibilityText($r('app.string.copy_email'))
+              .onClick(() => { this.copyContact(); })
+              if (FILING_NUMBER !== '') {
+                Hyperlink('https://beian.miit.gov.cn/', FILING_NUMBER).color(SkinPalette.accent(this.skin))
               }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-
-              Text($r('app.string.refresh_interval'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-                .margin({ top: 4 })
-
-              ForEach(REFRESH_OPTIONS, (min: number) => {
-                this.IntervalRow(min)
-              }, (min: number) => `${min}`)
-
-              Row({ space: 10 }) {
-                Column({ space: 2 }) {
-                  Text($r('app.string.last_updated'))
-                    .fontSize(15)
-                    .fontColor($r('app.color.text_primary'))
-                  Text(formatUpdateTime(this.rateTs))
-                    .fontSize(11)
-                    .fontColor($r('app.color.text_tertiary'))
-                }
-                .alignItems(HorizontalAlign.Start)
-                .layoutWeight(1)
-
-                Button() {
-                  Text(this.refreshing ? $r('app.string.updating') : $r('app.string.refresh_now'))
-                    .fontSize(13)
-                    .fontColor($r('app.color.text_on_accent'))
-                }
-                .height(34)
-                .backgroundColor($r('app.color.accent'))
-                .borderRadius(17)
-                .enabled(!this.refreshing)
-                .onClick(async () => {
-                  const ok = await RateService.refresh(getContext(this) as common.UIAbilityContext);
-                  if (!ok) {
-                    promptAction.showToast({ message: $r('app.string.update_failed') });
-                  }
-                })
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
+            }.width('100%').padding(16)
           }
-
-          // 数据来源
-          GlassCard({ radius: 22 }) {
-            Column({ space: 6 }) {
-              Text($r('app.string.data_source'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-              Text($r('app.string.data_source_desc'))
-                .fontSize(12)
-                .fontColor($r('app.color.text_tertiary'))
-                .lineHeight(18)
-                .width('100%')
-              if (this.rateSource) {
-                Text(`当前源：${this.rateSource}`)
-                  .fontSize(11)
-                  .fontColor($r('app.color.text_tertiary'))
-                  .width('100%')
-                Text('备用源署名：Rates By Exchange Rate API (exchangerate-api.com)')
-                  .fontSize(11)
-                  .fontColor($r('app.color.text_tertiary'))
-                  .width('100%')
-              }
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
-          }
-
-          // 关于
-          GlassCard({ radius: 22 }) {
-            Column({ space: 8 }) {
-              Text($r('app.string.about'))
-                .fontSize(13)
-                .fontWeight(FontWeight.Medium)
-                .fontColor($r('app.color.text_secondary'))
-                .width('100%')
-
-              Row({ space: 10 }) {
-                Text($r('app.string.privacy_policy'))
-                  .fontSize(15)
-                  .fontColor($r('app.color.text_primary'))
-                  .layoutWeight(1)
-                Text('›')
-                  .fontSize(16)
-                  .fontColor($r('app.color.text_tertiary'))
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-              .onClick(() => {
-                this.openLegal('privacy');
-              })
-
-              Row({ space: 10 }) {
-                Text($r('app.string.user_agreement'))
-                  .fontSize(15)
-                  .fontColor($r('app.color.text_primary'))
-                  .layoutWeight(1)
-                Text('›')
-                  .fontSize(16)
-                  .fontColor($r('app.color.text_tertiary'))
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-              .onClick(() => {
-                this.openLegal('agreement');
-              })
-
-              Row({ space: 10 }) {
-                Text($r('app.string.contact_support'))
-                  .fontSize(15)
-                  .fontColor($r('app.color.text_primary'))
-                  .layoutWeight(1)
-                Text(SUPPORT_EMAIL)
-                  .fontSize(12)
-                  .fontColor($r('app.color.text_tertiary'))
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-              .onClick(() => {
-                this.copySupportEmail();
-              })
-
-              Row({ space: 10 }) {
-                Text($r('app.string.version'))
-                  .fontSize(15)
-                  .fontColor($r('app.color.text_primary'))
-                  .layoutWeight(1)
-                Text(APP_VERSION)
-                  .fontSize(15)
-                  .fontColor($r('app.color.text_tertiary'))
-              }
-              .width('100%')
-              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-              .borderRadius(14)
-              .backgroundColor($r('app.color.glass_fill_weak'))
-            }
-            .padding(14)
-            .alignItems(HorizontalAlign.Start)
-          }
-        }
-        .padding({ left: 16, right: 16, bottom: 12 })
-      }
-      .layoutWeight(1)
-      .scrollBar(BarState.Off)
-      .edgeEffect(EdgeEffect.Spring)
+          Text('RateHub  ·  ' + APP_VERSION).fontSize(13).fontColor(SkinPalette.textTertiary(this.skin))
+        }.width('100%').padding({ left: 16, right: 16, top: 2, bottom: 22 })
+      }.layoutWeight(1).width('100%')
     }
-    .width('100%')
-    .height('100%')
-    .bindSheet($$this.showAlertSheet, this.AlertSheet(), {
-      height: 420,
-      showClose: true,
-      dragBar: true,
-      title: { title: $r('app.string.alert_add') },
-    })
-    .bindSheet($$this.showLegal, this.LegalSheet(), {
-      height: 620,
-      showClose: true,
-      dragBar: true,
-      title: {
-        title: this.legalKind === 'privacy' ? $r('app.string.privacy_policy') : $r('app.string.user_agreement'),
-      },
-    })
+    .width('100%').height('100%').constraintSize({ maxWidth: 660 })
   }
 }

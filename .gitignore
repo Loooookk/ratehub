@@ -12,7 +12,7 @@
 /local.properties
 **/.test/
 /.appanalyzer/
-**/oh-package-lock.json5
+
 
 # macOS
 .DS_Store
@@ -20,5 +20,32 @@
 # Node
 node_modules/
 
-# AGC 真实配置文件（含密钥，禁止提交；模板见 agconnect-services.example.json）
-AppScope/resources/rawfile/agconnect-services.json
+# Keep local configuration, certificates and private signing material out of source control.
+**/agconnect-services.json
+**/ratehub-services.json
+**/*.p7b
+**/*.p12
+**/*.cer
+**/*.csr
+**/*.jks
+**/*.keystore
+**/signing-config*.json*
+**/local.properties
+review/
+qa-evidence/
+*.app
+*.hap
+
+# Private environment files, credentials and databases
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p8
+*.pfx
+*.der
+*.db*
+*.sqlite*
+agc-apiclient-*.json
+**/secrets/

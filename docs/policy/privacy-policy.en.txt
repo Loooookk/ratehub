@@ -1,0 +1,39 @@
+RateHub privacy policy
+
+Updated and effective December 29, 2026
+Developer and operator  解于洋
+Contact  xieyy1998@163.com
+
+1. Offline use
+
+All features are free. You can use RateHub without registering or signing in. If you decline network access, you can still manage currencies, choose a skin, change settings and convert with saved rates. Your first conversion requires a successful rate download. Charts require internet access.
+
+Turn off Online rates in Settings to withdraw consent for future rate and chart requests. Withdrawal does not affect earlier processing.
+
+2. Local data and permissions
+
+RateHub calculates amounts on your device and never sends them with rate requests. It stores your currency list and base, theme and skin, language, network choice, refresh preferences, latest successful rates and fetch time, and the time of the last attempt to use the alternate source. A successful update replaces the saved rates. You can clear them in Settings. Preferences remain until you change them, clear app data or uninstall the app.
+
+Conversion history is off by default. If you turn it on, RateHub keeps up to 100 of your latest conversions on this device. Each entry contains the amount entered, base currency, result currencies and amounts, rate source, quote dates, fetch time and conversion time. The newest entries replace the oldest. Turning history off stops new entries. You can still view past entries, delete one or clear them all. RateHub never uploads or syncs your records. If you share the device, other users may be able to see this history.
+
+RateHub evaluates alerts during successful foreground updates. Adding or manually retrying an alert may prompt for notification access. Declining does not affect conversions. Currency pairs, directions, thresholds, quotes, dates and delivery states stay on the device. Delete any of the up to 20 alerts in Settings. Alerts may appear on the lock screen. Manage permission and previews in system settings. Clearing cached rates leaves conversion history and alerts intact.
+
+The only declared permission is internet access (ohos.permission.INTERNET), used for quotes and charts. Pasting sends the pasted amount to the input field. Tapping the support address copies it to the system clipboard. We do not integrate advertising or analytics SDKs or access your location or contacts.
+
+3. Online requests and overseas processing
+
+Only after you agree will the app request rates from services outside mainland China. Consent triggers an initial download. Automatic updates are enabled by default, run only in the foreground at the selected interval and can be disabled. You initiate manual refreshes and chart requests. Connections use HTTPS. Providers receive network information such as IP addresses, request times and headers to establish connections, deliver data and prevent abuse. Network conditions and data protection rules in other jurisdictions can affect these requests. Choose offline mode if you prefer.
+
+• Frankfurter (api.frankfurter.dev) provides USD-based reference rates. Chart requests include the currency pair and date range. The service states that its servers are in the EU and it does not keep ordinary request logs. Malformed requests may leave IP addresses in short-lived error logs. Cloudflare processes IP addresses for caching and protection, potentially outside the EU. Details and support are at https://frankfurter.dev/ .
+
+• ExchangeRate-API is operated by AYR Tech (Pty) Ltd in South Africa. If the primary source is unavailable or incomplete, the app may request USD-based rates from open.er-api.com. See https://www.exchangerate-api.com/terms or contact support@exchangerate-api.com. The developer cannot guarantee the provider’s network log retention period.
+
+These requests do not include your amount, conversion history, skin preference, advertising identifiers or complete list of selected currencies. Opening a link takes you to a browser and site governed by their own policies. For access, correction or deletion requests to overseas providers, use the contacts above and describe the service, request time and desired action. The developer can assist. We do not sell your data.
+
+4. Your choices and contact
+
+View and change preferences in the app. Clearing app data in system settings deletes local preferences, rates, history and alerts. Contact the developer or the listed providers to request access, copies, corrections or deletion of personal information, or to submit a privacy complaint. If you email us, we use your address and message to handle your request and delete that correspondence when no longer needed unless retention is required by law. Do not send passwords or card details. We will respond and handle requests within 15 working days.
+
+5. Security, children and changes
+
+We will address incidents affecting personal information and notify you and the authorities as required by law. RateHub is for general use. Users under 14 should review this policy with a guardian who must consent before using online features. Contact us for help removing a child’s information. We will update this notice for material changes in purpose, scope or recipients and renew consent when required.
